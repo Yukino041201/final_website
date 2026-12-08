@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="味溯·中华 - 八大菜系">
+  <title>味溯·中华 - 八大菜系</title>
+  <!-- 引入页面所需样式 -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/cuisine.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/to-top.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ======================= 固定导航栏 ======================= -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🥢</span>
+      <div class="logo-text">
+        <h1>味溯·中华</h1>
+        <p>舌尖上的文化记忆</p>
+      </div>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger" aria-label="打开导航菜单">☰</label>
+
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="cuisine.html" class="active">八大菜系</a>
+      <a href="festival.html">节令食俗</a>
+      <a href="story.html">美食故事</a>
+      <a href="guide.html">寻味攻略</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================= 八大菜系卡片区域 ======================= -->
+    <section class="cuisine-section">
+      <div class="container">
+        <h2 class="section-title">八大菜系</h2>
+        <p class="section-subtitle">一菜一格，百菜百味，尽显中华烹饪之精妙</p>
+
+        <!-- 八大菜系卡片网格容器 -->
+        <div class="cuisine-grid">
+          <!-- 鲁菜：第一行占三份宽度，链接到百科 -->
+          <a class="cuisine-card card-lu" href="https://baike.baidu.com/item/鲁菜" target="_blank">
+            <img src="https://picsum.photos/seed/lucai/800/500" alt="鲁菜">
+            <div class="card-info">
+              <h3>鲁菜</h3>
+              <span class="tag">咸鲜</span>
+              <p>发源于山东，是北方菜系的代表，讲究火候与刀工，善用葱姜蒜提味。</p>
+            </div>
+          </a>
+
+          <!-- 川菜：第四列且跨两行 -->
+          <a class="cuisine-card card-chuan" href="https://baike.baidu.com/item/川菜" target="_blank">
+            <img src="https://picsum.photos/seed/chuan/400/600" alt="川菜">
+            <div class="card-info">
+              <h3>川菜</h3>
+              <span class="tag">麻辣</span>
+              <p>以麻辣鲜香著称，善用辣椒、花椒，一菜一格、百菜百味享誉海内外。</p>
+            </div>
+          </a>
+
+          <!-- 粤菜：第二行占两列 -->
+          <a class="cuisine-card card-yue" href="https://baike.baidu.com/item/粤菜" target="_blank">
+            <img src="https://picsum.photos/seed/yuecai/700/400" alt="粤菜">
+            <div class="card-info">
+              <h3>粤菜</h3>
+              <span class="tag">清鲜</span>
+              <p>讲究清淡鲜美、原汁原味，选料精细、技法多变，点心与烧腊闻名遐迩。</p>
+            </div>
+          </a>
+
+          <!-- 苏菜：第二行占一列 -->
+          <a class="cuisine-card card-su" href="https://baike.baidu.com/item/苏菜" target="_blank">
+            <img src="https://picsum.photos/seed/sucai/400/400" alt="苏菜">
+            <div class="card-info">
+              <h3>苏菜</h3>
+              <span class="tag">清雅</span>
+              <p>四季有别，刀法考究，口味平和，善用河鲜，讲究造型与意境之美。</p>
+            </div>
+          </a>
+
+          <!-- 浙菜：第三行占一列 -->
+          <a class="cuisine-card card-zhe" href="https://baike.baidu.com/item/浙菜" target="_blank">
+            <img src="https://picsum.photos/seed/zhecai/400/400" alt="浙菜">
+            <div class="card-info">
+              <h3>浙菜</h3>
+              <span class="tag">鲜美</span>
+              <p>以杭州、宁波、绍兴风味为代表，讲究清爽鲜嫩，善用山珍海味。</p>
+            </div>
+          </a>
+
+          <!-- 闽菜：第三行占一列 -->
+          <a class="cuisine-card card-min" href="https://baike.baidu.com/item/闽菜" target="_blank">
+            <img src="https://picsum.photos/seed/mincai/400/400" alt="闽菜">
+            <div class="card-info">
+              <h3>闽菜</h3>
+              <span class="tag">鲜美香醇</span>
+              <p>以福州菜为代表，讲究汤浓汁稠、清鲜和醇，善用糖醋与药膳调味。</p>
+            </div>
+          </a>
+
+          <!-- 湘菜：第三行占一列 -->
+          <a class="cuisine-card card-xiang" href="https://baike.baidu.com/item/湘菜" target="_blank">
+            <img src="https://picsum.photos/seed/xiangcai/400/400" alt="湘菜">
+            <div class="card-info">
+              <h3>湘菜</h3>
+              <span class="tag">香辣</span>
+              <p>以辣味闻名，注重香、辣、鲜、甜的交融，口味浓重，令人回味无穷。</p>
+            </div>
+          </a>
+
+          <!-- 徽菜：第三行占一列 -->
+          <a class="cuisine-card card-hui" href="https://baike.baidu.com/item/徽菜" target="_blank">
+            <img src="https://picsum.photos/seed/huicai/400/400" alt="徽菜">
+            <div class="card-info">
+              <h3>徽菜</h3>
+              <span class="tag">咸鲜醇厚</span>
+              <p>注重火功，讲究原汁原味，善用火腿与山珍，口味偏重、酥香浓郁。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= 页脚 ======================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>味溯·中华</h4>
+        <p>舌尖上的文化记忆<br>传承中华传统美食文化</p>
+      </div>
+      <div class="footer-col">
+        <h4>制作团队</h4>
+        <p>策划：文化美食工作室<br>设计：前端开发小组<br>技术支持：Web 前端团队</p>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <p>邮箱：<a href="mailto:contact@weisu-china.cn">contact@weisu-china.cn</a><br>
+        电话：400-888-6666<br>
+        地址：北京市朝阳区中华美食文化园</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+  <!-- 引入公共脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>

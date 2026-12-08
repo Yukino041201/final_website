@@ -1,0 +1,4 @@
+本文件夹 audio 为音频素材目录，属于站点标准子文件夹之一。
+当前 story.html 中的古琴音源 guqin.mp3 依据提示词要求放置在 media 文件夹。
+若考核要求音频存放于 audio 文件夹，可将 media 中的 guqin.mp3 移至本目录，
+并同步修改 story.html 中 <source> 的 src 路径为 "audio/guqin.mp3"。

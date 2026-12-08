@@ -1,0 +1,55 @@
+/* ==========================================================
+   页脚样式 footer.css —— 版权声明、制作人、联系方式
+   ========================================================== */
+
+.site-footer {
+  margin-top: 60px;
+  background: var(--dark);          /* 深色背景 */
+  color: #cfcfcf;
+  padding: 40px 0 20px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-col h4 {
+  color: var(--gold);               /* 金色小标题 */
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.footer-col p {
+  color: #cfcfcf;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-col a {
+  color: #cfcfcf;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+}
+
+/* 版权信息栏 */
+.copyright {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 30px;
+  padding-top: 18px;
+  font-size: 13px;
+  color: #9a9a9a;
+}
+
+.copyright a {
+  color: var(--gold);
+}

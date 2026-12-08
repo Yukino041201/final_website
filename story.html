@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="味溯·中华 - 美食故事">
+  <title>味溯·中华 - 美食故事</title>
+  <!-- 引入页面所需样式 -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/to-top.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ======================= 固定导航栏 ======================= -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🥢</span>
+      <div class="logo-text">
+        <h1>味溯·中华</h1>
+        <p>舌尖上的文化记忆</p>
+      </div>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger" aria-label="打开导航菜单">☰</label>
+
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="cuisine.html">八大菜系</a>
+      <a href="festival.html">节令食俗</a>
+      <a href="story.html" class="active">美食故事</a>
+      <a href="guide.html">寻味攻略</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================= 音频播放区域 ======================= -->
+    <section class="audio-area">
+      <div class="audio-card">
+        <h2 class="section-title">品茗听曲</h2>
+        <!-- 音频：源为 media/guqin.mp3，显示控制条 -->
+        <audio controls preload="metadata" aria-label="古琴高山流水选段">
+          <source src="media/guqin.mp3" type="audio/mpeg">
+          您的浏览器不支持 audio 标签，请升级浏览器后欣赏古琴曲。
+        </audio>
+        <!-- 音频文字说明 -->
+        <p class="audio-caption">🎶 古琴·高山流水选段</p>
+      </div>
+    </section>
+
+    <!-- ======================= 手风琴故事区域 ======================= -->
+    <section class="story-section">
+      <div class="container">
+        <h2 class="section-title">美食故事</h2>
+        <p class="section-subtitle">点击面板右侧箭头展开，聆听美食背后的文化记忆</p>
+
+        <div class="accordion">
+          <!-- 面板一：饺子的千年传说 -->
+          <details>
+            <summary>饺子的千年传说</summary>
+            <div class="content">
+              <img src="https://picsum.photos/seed/jiaozi2/180/120" alt="饺子">
+              <p>
+                相传饺子由东汉医圣张仲景首创。寒冬时节，他心系贫苦百姓冻伤的耳朵，
+                便用面皮包裹驱寒的羊肉、辣椒，做成"娇耳"分发给众人，治愈了冻伤的百姓。
+                此后这一做法流传开来，演变为今日的饺子。每逢冬至与春节，家家户户包饺子、
+                吃饺子，"更岁交子"的寓意让饺子成为辞旧迎新、阖家团圆最温暖的象征。
+              </p>
+            </div>
+          </details>
+
+          <!-- 面板二：月饼与中秋起义 -->
+          <details>
+            <summary>月饼与中秋起义</summary>
+            <div class="content">
+              <img src="https://picsum.photos/seed/yuebing2/180/120" alt="月饼">
+              <p>
+                相传元末之时，百姓不堪忍受暴政。朱元璋在月饼中暗藏约定起义时间的纸条，
+                借"送月饼"的名义传递消息，最终成功发动起义。此后每逢中秋，人们便以月饼
+                寄托团圆之意，也纪念这段机智果敢的抗争历史。圆月饼、圆月亮，圆圆满满，
+                成了中国人中秋之夜最美的祈愿。
+              </p>
+            </div>
+          </details>
+
+          <!-- 面板三：粽子的屈原之思 -->
+          <details>
+            <summary>粽子的屈原之思</summary>
+            <div class="content">
+              <img src="https://picsum.photos/seed/zongzi2/180/120" alt="粽子">
+              <p>
+                战国时期，爱国诗人屈原投汨罗江殉国。百姓闻讯后纷纷划船相救，并以竹筒
+                贮粮投入江中，希望鱼虾不伤其躯。这一习俗绵延两千余年，演变为端午竞渡、
+                包粽子。人们以粽叶裹住糯米，包裹的不仅是一份清香，更是对先贤家国情怀的
+                深深追念与民族精神的代代传承。
+              </p>
+            </div>
+          </details>
+
+          <!-- 面板四：腊八粥的佛缘 -->
+          <details>
+            <summary>腊八粥的佛缘</summary>
+            <div class="content">
+              <img src="https://picsum.photos/seed/laba2/180/120" alt="腊八粥">
+              <p>
+                相传释迦牟尼成道前，曾得一牧羊女以杂粮熬粥相济，终在腊月初八悟道成佛。
+                为纪念这一因缘，佛门弟子于每年腊八以多种谷物、干果熬粥供佛，并施与众生，
+                称"腊八粥"。随后这一习俗传至民间，人们于腊八之日共饮暖粥，寓意祛病消灾、
+                五谷丰登，也传递着温润人心的善意与祝福。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= 页脚 ======================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>味溯·中华</h4>
+        <p>舌尖上的文化记忆<br>传承中华传统美食文化</p>
+      </div>
+      <div class="footer-col">
+        <h4>制作团队</h4>
+        <p>策划：文化美食工作室<br>设计：前端开发小组<br>技术支持：Web 前端团队</p>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <p>邮箱：<a href="mailto:contact@weisu-china.cn">contact@weisu-china.cn</a><br>
+        电话：400-888-6666<br>
+        地址：北京市朝阳区中华美食文化园</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+  <!-- 引入公共脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>

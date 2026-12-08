@@ -1,0 +1,93 @@
+/* ==========================================================
+   固定导航栏 nav.css —— 味溯·中华 固定顶部导航
+   毛玻璃效果 + logo 左导航右
+   ========================================================== */
+
+.navbar {
+  position: fixed;              /* 固定定位 */
+  top: 0;                       /* 顶部 0 */
+  left: 0;                      /* 左侧 0 */
+  right: 0;                     /* 右侧 0 */
+  z-index: 999;                 /* 层级最高 */
+  background: rgba(255, 255, 255, 0.8);          /* 半透明白底 */
+  backdrop-filter: blur(12px);  /* 毛玻璃模糊效果 */
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;                /* Flex 左右排列 */
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;           /* 导航内边距 16px 40px */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo 区：标题 + 副标题 */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 34px;
+  display: inline-block;
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.logo-text p {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* 导航链接容器：水平排列 */
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 16px;
+  color: var(--dark);
+  padding: 6px 2px;
+  transition: color 0.3s ease;
+}
+
+/* 链接悬停：文字变朱红，底部出现金色边框 */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: var(--gold);       /* 金色下划线 */
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* 汉堡菜单开关（默认隐藏，响应式时显示） */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--primary);
+}

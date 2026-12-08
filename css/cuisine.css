@@ -1,0 +1,115 @@
+/* ==========================================================
+   菜系页面 cuisine.css —— 八大菜系卡片网格布局
+   四等宽 Grid + 特殊排列（鲁菜占三份等）
+   ========================================================== */
+
+.cuisine-section {
+  padding: 60px 0;
+}
+
+/* 卡片网格：四等宽，行高 280px，间距 18px */
+.cuisine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 280px;
+  gap: 18px;
+}
+
+/* 卡片基础样式 */
+.cuisine-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  display: block;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.cuisine-card:hover {
+  box-shadow: 0 10px 28px rgba(178, 34, 34, 0.25);
+}
+
+/* 卡片图片：100% 填充，裁剪覆盖 */
+.cuisine-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: transform 0.5s ease;   /* 悬停放大动画 */
+  display: block;
+}
+
+/* 悬停时图片放大 */
+.cuisine-card:hover img {
+  transform: scale(1.1);
+}
+
+/* 底部文字遮罩：渐变背景 + 上浮动画 */
+.card-info {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 30px 16px 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+  transform: translateY(100%);      /* 初始下移隐藏 */
+  transition: transform 0.4s ease;
+}
+
+.cuisine-card:hover .card-info {
+  transform: translateY(0);         /* 悬停上浮 */
+}
+
+.card-info h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+/* 菜系标签（咸鲜/麻辣/清鲜等） */
+.card-info .tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.card-info p {
+  color: #eee;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- 特殊布局定位 ----
+   鲁菜：第一行占三份宽度
+   川菜：第四列且跨两行
+   粤菜第二行占两列，苏菜第二行占一列
+   浙闽湘徽第三行各占一列                  */
+.card-lu {
+  grid-column: 1 / 4;      /* 占 1,2,3 列（三份） */
+  grid-row: 1;
+}
+
+.card-chuan {
+  grid-column: 4;          /* 第四列 */
+  grid-row: 1 / 3;         /* 跨两行 */
+}
+
+.card-yue {
+  grid-column: 1 / 3;      /* 第二行占两列 */
+  grid-row: 2;
+}
+
+.card-su {
+  grid-column: 3;          /* 第二行占一列 */
+  grid-row: 2;
+}
+
+.card-zhe { grid-column: 1; grid-row: 3; }
+.card-min { grid-column: 2; grid-row: 3; }
+.card-xiang { grid-column: 3; grid-row: 3; }
+.card-hui { grid-column: 4; grid-row: 3; }

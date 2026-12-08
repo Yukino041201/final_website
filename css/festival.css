@@ -1,0 +1,85 @@
+/* ==========================================================
+   节令页面 festival.css —— 水平瀑布流滚动布局
+   ========================================================== */
+
+.festival-section {
+  padding: 60px 0;
+}
+
+/* 水平滚动容器：Flex + 横向滚动 + 滚动捕捉 */
+.festival-scroll {
+  display: flex;                /* Flex 布局 */
+  flex-wrap: nowrap;            /* 不换行 */
+  overflow-x: auto;             /* 横向滚动 */
+  gap: 30px;                    /* 卡片间距 30px */
+  padding: 30px 20px;           /* 内边距 30px 20px */
+  /* 启用横向滚动捕捉 */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;        /* firefox 细滚动条 */
+}
+
+/* 节令美食卡片：宽度 320px，禁止收缩 */
+.festival-card {
+  flex: 0 0 320px;              /* 固定 320px，flex-shrink:0 */
+  scroll-snap-align: center;    /* 滚动捕捉对齐 */
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.festival-card:hover {
+  transform: translateY(-8px);
+}
+
+.festival-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.festival-card .card-body {
+  padding: 20px;
+}
+
+.festival-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.festival-card p {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.festival-card .season {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--gold);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* 美化滚动条（金色滚动条） */
+.festival-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.festival-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--gold), #e0be7a);
+  border-radius: 10px;
+}
+
+.festival-scroll::-webkit-scrollbar-track {
+  background: rgba(212, 163, 74, 0.15);
+  border-radius: 10px;
+}
+
+/* Firefox 金色滚动条 */
+.festival-scroll {
+  scrollbar-color: var(--gold) rgba(212, 163, 74, 0.15);
+}

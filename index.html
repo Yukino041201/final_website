@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="味溯·中华，舌尖上的文化记忆——中华传统美食文化宣传网站">
+  <title>味溯·中华 - 首页</title>
+  <!-- 引入页面所需样式 -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/to-top.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ======================= 固定导航栏 ======================= -->
+  <header class="navbar">
+    <!-- Logo：左侧标题与图标 -->
+    <div class="logo">
+      <span class="logo-icon">🥢</span>
+      <div class="logo-text">
+        <h1>味溯·中华</h1>
+        <p>舌尖上的文化记忆</p>
+      </div>
+    </div>
+
+    <!-- 汉堡菜单开关（移动端使用） -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger" aria-label="打开导航菜单">☰</label>
+
+    <!-- 右侧导航链接区域 -->
+    <nav class="nav-links">
+      <a href="index.html" class="active">首页</a>
+      <a href="cuisine.html">八大菜系</a>
+      <a href="festival.html">节令食俗</a>
+      <a href="story.html">美食故事</a>
+      <a href="guide.html">寻味攻略</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================= 全屏轮播 Banner ======================= -->
+    <section class="banner" id="carousel">
+      <div class="carousel">
+        <!-- 三张轮播图的轨道 -->
+        <div class="slides">
+          <div class="slide" style="background-image:url('https://picsum.photos/seed/luji/1600/900');">
+            <div class="slide-caption">
+              <h2>八大菜系</h2>
+              <p>一城一味，领略中华美食的万千风情</p>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('https://picsum.photos/seed/festival/1600/900');">
+            <div class="slide-caption">
+              <h2>节令食俗</h2>
+              <p>顺应四时节气，品味时令之味</p>
+            </div>
+          </div>
+          <div class="slide" style="background-image:url('https://picsum.photos/seed/history/1600/900');">
+            <div class="slide-caption">
+              <h2>美食故事</h2>
+              <p>每一道佳肴背后都有一段动人的文化记忆</p>
+            </div>
+          </div>
+        </div>
+        <!-- 左右切换按钮 -->
+        <button class="carousel-btn prev" aria-label="上一张">❮</button>
+        <button class="carousel-btn next" aria-label="下一张">❯</button>
+        <!-- 指示点 -->
+        <div class="carousel-dots"></div>
+      </div>
+    </section>
+
+    <!-- ======================= 视频播放区域 ======================= -->
+    <section class="media-section">
+      <div class="media-wrapper">
+        <!-- 视频：源为 media/food1.mp4，封面为 images/Welcome to Chinese Food.jpg -->
+        <video controls preload="metadata" poster="images/Welcome to Chinese Food.jpg" width="100%">
+          <source src="media/food1.mp4" type="video/mp4">
+          您的浏览器不支持 video 标签，请升级浏览器后观看中华美食宣传片。
+        </video>
+      </div>
+    </section>
+
+    <!-- ======================= 文化介绍文字 ======================= -->
+    <section class="intro">
+      <h2 class="section-title">中华传统美食文化</h2>
+      <p>
+        中华美食文化源远流长，绵延数千年，承载着中华民族悠久的历史与深厚的情感。 俗话说"民以食为天"，在一餐一饭之间，我们不仅品味着五味调和之妙，更能感受到祖先顺应自然、敬畏生活的智慧。从鲁、川、粤、苏四大菜系的匠心独运，到遍及八方的风味小吃，每一道菜肴都是地域风土与人文脉络的生动写照。无论是冬至的一碗热腾腾的饺子，还是中秋夜里象征团圆的月饼，亦或是端午时节寄托思念的粽子，它们早已超越了果腹的本义，成为连接亲情、传承文化的纽带。今天，让我们循着舌尖上的味觉记忆，走进博大精深的中华饮食文明，在一箸一羹中读懂五千年的家国情怀与人间烟火。
+      </p>
+    </section>
+
+    <!-- ======================= 图片展示区域 ======================= -->
+    <section class="gallery">
+      <h2 class="section-title">特色美食掠影</h2>
+      <p class="section-subtitle">每一口都是文化的传承</p>
+      <div class="gallery-grid">
+        <!-- 饺子 -->
+        <div class="gallery-card">
+          <div class="img-box">
+            <img src="https://picsum.photos/seed/jiaozi/600/450" alt="饺子">
+          </div>
+          <div class="caption">
+            <h3>饺子</h3>
+            <p>冬至与春节的传统美食，寓意"更岁交子"，象征团圆与辞旧迎新。</p>
+          </div>
+        </div>
+        <!-- 月饼 -->
+        <div class="gallery-card">
+          <div class="img-box">
+            <img src="https://picsum.photos/seed/yuebing/600/450" alt="月饼">
+          </div>
+          <div class="caption">
+            <h3>月饼</h3>
+            <p>中秋赏月之必备，圆形寓意阖家团圆，寄托人们对美满生活的向往。</p>
+          </div>
+        </div>
+        <!-- 粽子 -->
+        <div class="gallery-card">
+          <div class="img-box">
+            <img src="https://picsum.photos/seed/zongzi/600/450" alt="粽子">
+          </div>
+          <div class="caption">
+            <h3>粽子</h3>
+            <p>端午佳节的传统食品，纪念爱国诗人屈原，承载思亲怀古之情。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= 页脚 ======================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>味溯·中华</h4>
+        <p>舌尖上的文化记忆<br>传承中华传统美食文化</p>
+      </div>
+      <div class="footer-col">
+        <h4>制作团队</h4>
+        <p>策划：文化美食工作室<br>设计：前端开发小组<br>技术支持：Web 前端团队</p>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <p>邮箱：<a href="mailto:contact@weisu-china.cn">contact@weisu-china.cn</a><br>
+        电话：400-888-6666<br>
+        地址：北京市朝阳区中华美食文化园</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+  <!-- 引入公共脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>

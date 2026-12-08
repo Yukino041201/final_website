@@ -1,0 +1,36 @@
+/* ==========================================================
+   回到顶部按钮 to-top.css —— 味溯·中华 所有页面通用
+   ========================================================== */
+
+.to-top {
+  position: fixed;              /* 固定定位 */
+  bottom: 40px;                 /* 距底部 40px */
+  right: 40px;                  /* 距右侧 40px */
+  width: 50px;                  /* 宽 50 */
+  height: 50px;                 /* 高 50 */
+  border-radius: 50%;           /* 圆形 */
+  background: var(--gold);      /* 金色背景 */
+  color: #fff;                  /* 白色文字 */
+  font-size: 22px;
+  border: none;
+  cursor: pointer;
+  z-index: 998;
+  box-shadow: 0 4px 15px rgba(212, 163, 74, 0.4);   /* 金色阴影 */
+  /* 初始透明不可见 */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease,
+              background 0.3s ease, transform 0.3s ease;
+}
+
+/* 滚动超过 500px 时显示（配合 JS 添加 .show 类） */
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 悬停：变朱红并放大 */
+.to-top:hover {
+  background: var(--primary);
+  transform: scale(1.1);
+}

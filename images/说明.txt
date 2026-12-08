@@ -1,0 +1,5 @@
+本文件夹 images 用于存放网站图片素材。请将以下文件放入本目录：
+
+1. Welcome to Chinese Food.jpg  —— 首页（index.html）视频封面图 poster，视频加载前显示。
+
+其余展示图已使用 picsum.photos 在线占位图服务，无需本地存放。

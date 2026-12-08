@@ -1,0 +1,136 @@
+/* ==========================================================
+   攻略页面 guide.css —— 对比表格 + 寻味咨询表单
+   ========================================================== */
+
+.guide-section {
+  padding: 60px 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ---------- 节令美食对比表格 ---------- */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 30px 0 60px;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.table-wrapper caption {
+  font-size: 22px;
+  color: var(--primary);
+  padding: 18px;
+  font-weight: bold;
+}
+
+.table-wrapper thead th {
+  background: var(--primary);     /* 朱红表头 */
+  color: #fff;
+  font-size: 16px;
+  padding: 16px;
+  text-align: left;
+}
+
+.table-wrapper tbody td {
+  padding: 16px;
+  color: var(--text);
+  border-bottom: 1px solid rgba(212, 163, 74, 0.3);
+}
+
+/* 隔行变色 */
+.table-wrapper tbody tr:nth-child(even) {
+  background: rgba(212, 163, 74, 0.08);
+}
+
+.table-wrapper tbody tr:hover {
+  background: rgba(178, 34, 34, 0.06);
+}
+
+/* ---------- 寻味咨询表单 ---------- */
+.contact-form {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+/* 必填星号 */
+.form-group label .req {
+  color: var(--primary);
+}
+
+/* 输入框与多行文本框统一样式 */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--dark);
+  background: #fcfbf8;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 聚焦状态：金色边框 + 光晕 */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 163, 74, 0.2);
+}
+
+/* 多行文本框 */
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;   /* 约 3 行 */
+}
+
+/* 表单操作按钮 */
+.form-actions {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 14px 50px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.form-actions button:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,129 @@
+/* ==========================================================
+   故事页面 story.css —— 手风琴折叠面板 + 音频播放器
+   ========================================================== */
+
+.story-section {
+  padding: 60px 0;
+}
+
+/* 手风琴面板容器 */
+.accordion {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 手风琴面板：左侧边框 8px 金色，圆角 16px */
+.accordion details {
+  background: #fff;
+  border-left: 8px solid var(--gold);     /* 左侧金色边框 */
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+/* 展开时面板边框变朱红 */
+.accordion details[open] {
+  border-left-color: var(--primary);
+}
+
+/* 面板标题：24px 加粗 */
+.accordion summary {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary);
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+/* 移除默认三角箭头 */
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 自定义三角形箭头：点击面板右侧箭头展开/折叠 */
+.accordion summary::after {
+  content: "▾";
+  font-size: 22px;
+  color: var(--gold);
+  transition: transform 0.3s ease;
+}
+
+/* 展开时箭头旋转 */
+.accordion details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* 内容区：最小高度 160px，平滑展开动画 */
+.accordion .content {
+  padding: 4px 24px 24px;
+  min-height: 160px;
+  display: grid;
+  grid-template-rows: 1fr;      /* 高度动画占位 */
+}
+
+/* 内容图片：左浮动，固定宽高，圆角 */
+.accordion .content img {
+  float: left;                  /* 左浮动 */
+  width: 180px;                 /* 宽 180 */
+  height: 120px;                /* 高 120 */
+  object-fit: cover;
+  border-radius: 12px;          /* 圆角 12px */
+  margin-right: 20px;           /* 右边距 20px */
+  margin-bottom: 10px;          /* 下边距 10px */
+}
+
+.accordion .content p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* 平滑过渡动画（配合 grid-template-rows 展开） */
+.accordion details .content {
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 音频播放器（居中显示） ---------- */
+.audio-area {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;          /* 整体居中 */
+  padding: 20px 0 40px;
+}
+
+.audio-area .audio-card {
+  background: #fff;
+  border: 1px solid rgba(178, 34, 34, 0.15);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* 音频控件占满卡片宽度并居中 */
+.audio-area audio {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  outline: none;
+}
+
+/* 音频文字说明 */
+.audio-caption {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
