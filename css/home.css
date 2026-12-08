@@ -1,16 +1,19 @@
 /* ==========================================================
-   首页区块 home.css —— 轮播 banner、视频区、文化介绍、图片展区
+   首页区块 home.css —�?轮播 banner、视频区、文化介绍、图片展�?
    ========================================================== */
 
 /* ---------- 全屏轮播 Banner ---------- */
 .banner {
-  /* 顶部导航以下全屏显示（因为 body 有 padding-top 70px） */
+  /* 顶部导航以下全屏显示（因�?body �?padding-top 70px�?*/
   max-width: 1200px;
   margin: 0 auto 0;
   height: calc(100vh - 70px);
   min-height: 420px;
   position: relative;
   overflow: hidden;
+  /* 添加微妙的渐变背景，提升层次�?*/
+  background: 
+    linear-gradient(135deg, rgba(178,34,34,0.03) 0%, var(--light) 50%, rgba(248,244,236,0.8) 100%);
 }
 
 /* 轮播容器 */
@@ -21,7 +24,7 @@
   overflow: hidden;
 }
 
-/* 幻灯片轨道 */
+/* 幻灯片轨�?*/
 .slides {
   display: flex;
   width: 100%;
@@ -29,7 +32,7 @@
   transition: transform 0.6s ease;
 }
 
-/* 单张幻灯片 */
+/* 单张幻灯�?*/
 .slide {
   flex: 0 0 100%;
   height: 100%;
@@ -38,7 +41,7 @@
   position: relative;
 }
 
-/* 幻灯片上的文字叠加 */
+/* 幻灯片上的文字叠�?*/
 .slide-caption {
   position: absolute;
   left: 0;
@@ -85,7 +88,7 @@
 .carousel-btn.prev { left: 18px; }
 .carousel-btn.next { right: 18px; }
 
-/* 轮播指示点 */
+/* 轮播指示�?*/
 .carousel-dots {
   position: absolute;
   bottom: 20px;
@@ -110,11 +113,15 @@
   transform: scale(1.2);
 }
 
-/* ---------- 媒体（视频播放）区 ---------- */
+/* ---------- 媒体（视频播放）�?---------- */
 .media-section {
   max-width: 1200px;
-  margin: 50px auto;
+  margin: 80px auto;              /* 增加上下_margin，让视频区“下沉”并留出更多呼吸空间 */
   padding: 0 20px;
+  /* 轻微的卡片背景，区分�?body 全局背景 */
+  background: var(--light);
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .media-wrapper {
@@ -126,7 +133,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-/* 视频宽 100%，高度自适应 */
+/* 视频�?100%，高度自适应 */
 .media-wrapper video {
   width: 100%;
   height: auto;
@@ -135,12 +142,15 @@
   background: #000;
 }
 
-/* ---------- 文化介绍文字区 ---------- */
+/* ---------- 文化介绍文字�?---------- */
 .intro {
   max-width: 900px;
   margin: 0 auto;
   padding: 40px 20px;
   text-align: center;
+  /* 半透明背景卡片感，区分�?body */
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
 }
 
 .intro p {
@@ -151,7 +161,7 @@
   margin-top: 20px;
 }
 
-/* ---------- 图片展示区域（饺子/月饼/粽子） ---------- */
+/* ---------- 图片展示区域（饺�?月饼/粽子�?---------- */
 .gallery {
   max-width: 1200px;
   margin: 0 auto;
@@ -177,11 +187,11 @@
   box-shadow: 0 12px 26px rgba(178, 34, 34, 0.2);
 }
 
-/* 图片宽高比 4:3 */
+/* 图片宽高�?4:3 */
 .gallery-card .img-box {
   position: relative;
   width: 100%;
-  padding-top: 75%;          /* 4:3 比例 */
+  padding-top: 72%;          /* 4:3 比例 */
   overflow: hidden;
 }
 

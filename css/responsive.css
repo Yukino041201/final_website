@@ -31,6 +31,10 @@
   /* 勾选汉堡复选框时展开菜单 */
   .menu-toggle:checked ~ .nav-links {
     max-height: 400px;
+    /* 强化展开时的背景区分 */
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
   }
 
   /* 首页轮播图高度 60vh */

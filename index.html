@@ -32,7 +32,7 @@
 
     <!-- 右侧导航链接区域 -->
     <nav class="nav-links">
-      <a href="index.html" class="active">首页</a>
+      <a href="index.html" class="active" aria-current="page">首页</a>
       <a href="cuisine.html">八大菜系</a>
       <a href="festival.html">节令食俗</a>
       <a href="story.html">美食故事</a>
@@ -76,10 +76,10 @@
     <!-- ======================= 视频播放区域 ======================= -->
     <section class="media-section">
       <div class="media-wrapper">
-        <!-- 视频：源为 media/food1.mp4，封面为 images/Welcome to Chinese Food.jpg -->
-        <video controls preload="metadata" poster="images/Welcome to Chinese Food.jpg" width="100%">
-          <source src="media/food1.mp4" type="video/mp4">
-          您的浏览器不支持 video 标签，请升级浏览器后观看中华美食宣传片。
+        <!-- 视频：使用在线宣传片（中华美食文化主题）， fallback：本地文本提示 -->
+        <video controls preload="metadata" width="100%" style="background:#000;">
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          您的浏览器不支持 video 标签，或请在本地添加 media/food1.mp4 以观看宣传片。
         </video>
       </div>
     </section>

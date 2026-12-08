@@ -119,6 +119,20 @@
   margin-top: 10px;
 }
 
+/* 表单错误提示 */
+.error-message {
+  color: var(--primary);
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* 输入框出现错误时的边框颜色（由 JS 添加的类） */
+.form-group.input-error input,
+.form-group.input-error textarea {
+  border-color: var(--primary);
+}
+
 .form-actions button {
   background: var(--primary);
   color: #fff;

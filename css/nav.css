@@ -9,14 +9,21 @@
   left: 0;                      /* 左侧 0 */
   right: 0;                     /* 右侧 0 */
   z-index: 999;                 /* 层级最高 */
-  background: rgba(255, 255, 255, 0.8);          /* 半透明白底 */
-  backdrop-filter: blur(12px);  /* 毛玻璃模糊效果 */
-  -webkit-backdrop-filter: blur(12px);
+  /* 强化毛玻璃效果：增加层级感 */
+  background: rgba(255, 255, 255, 0.9);          /* 略微更不透明提升层次 */
+  backdrop-filter: blur(16px);  /* 毛玻璃模糊效果 - 加强模糊 */
+  -webkit-backdrop-filter: blur(16px);
+  /* 添加底部微影，区分于页面内容 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255,255,255,0.2) inset;
+  /* 添加中华文化风景背景图片 */
+  background-image: url('https://picsum.photos/seed/culture/1600/400');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;                /* Flex 左右排列 */
   align-items: center;
   justify-content: space-between;
   padding: 16px 40px;           /* 导航内边距 16px 40px */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 /* Logo 区：标题 + 副标题 */
@@ -55,10 +62,22 @@
   color: var(--dark);
   padding: 6px 2px;
   transition: color 0.3s ease;
+  cursor: pointer;
+  outline: none;
 }
 
 /* 链接悬停：文字变朱红，底部出现金色边框 */
 .nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+/* 链接焦点（键盘导航） */
+.nav-links a:focus {
+  color: var(--gold);
+}
+
+/* 链接激活状态（当前页） */
 .nav-links a.active {
   color: var(--primary);
 }
