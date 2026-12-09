@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="味溯·中华 - 八大菜系">
+  <meta name="description" content="味溯·中华 - 八大菜系：鲁、川、粤、苏、浙、闽、湘、徽，一菜一格，百菜百味">
+  <meta name="theme-color" content="#B22222">
   <title>味溯·中华 - 八大菜系</title>
   <!-- 引入页面所需样式 -->
   <link rel="stylesheet" href="css/base.css">
@@ -12,13 +13,15 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/to-top.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://img0.baidu.com" crossorigin>
+  <link rel="preconnect" href="https://img2.baidu.com" crossorigin>
 </head>
 <body>
 
   <!-- ======================= 固定导航栏 ======================= -->
   <header class="navbar">
     <div class="logo">
-      <span class="logo-icon">🥢</span>
+      <span class="logo-icon">味</span>
       <div class="logo-text">
         <h1>味溯·中华</h1>
         <p>舌尖上的文化记忆</p>
@@ -39,88 +42,121 @@
 
   <main>
     <!-- ======================= 八大菜系卡片区域 ======================= -->
-    <section class="cuisine-section">
+    <section class="cuisine-section" id="cuisines">
       <div class="container">
+        <span class="section-kicker">一菜一格</span>
         <h2 class="section-title">八大菜系</h2>
         <p class="section-subtitle">一菜一格，百菜百味，尽显中华烹饪之精妙</p>
 
-        <!-- 八大菜系卡片网格容器 -->
+        <!-- 八大菜系卡片网格容器：每张卡片配该菜系代表菜实拍图 -->
         <div class="cuisine-grid">
           <!-- 鲁菜：第一行占三份宽度，链接到百科 -->
-          <a class="cuisine-card card-lu" href="https://baike.baidu.com/item/鲁菜" target="_blank">
-            <img src="https://picsum.photos/seed/lucai/800/500" alt="鲁菜">
+          <a class="cuisine-card card-lu" href="https://baike.baidu.com/item/%E9%B2%81%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img2.baidu.com/it/u=3808625813,683452275&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1208&amp;h=800"
+                 data-fallback="https://img1.baidu.com/it/u=3728910428,2865594242&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=686&amp;h=500"
+                 data-label="鲁菜" alt="鲁菜代表菜葱烧海参，海参裹着浓郁的葱香酱汁"
+                 width="1208" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>鲁菜</h3>
+              <span class="dish">代表菜 · 葱烧海参</span>
               <span class="tag">咸鲜</span>
               <p>发源于山东，是北方菜系的代表，讲究火候与刀工，善用葱姜蒜提味。</p>
             </div>
           </a>
 
           <!-- 川菜：第四列且跨两行 -->
-          <a class="cuisine-card card-chuan" href="https://baike.baidu.com/item/川菜" target="_blank">
-            <img src="https://picsum.photos/seed/chuan/400/600" alt="川菜">
+          <a class="cuisine-card card-chuan" href="https://baike.baidu.com/item/%E5%B7%9D%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img1.baidu.com/it/u=3711546355,2091964378&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800"
+                 data-fallback="https://img1.baidu.com/it/u=3010597519,240613099&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=747&amp;h=500"
+                 data-label="川菜" alt="川菜代表菜麻婆豆腐，红亮的辣油与花椒面"
+                 width="1200" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>川菜</h3>
+              <span class="dish">代表菜 · 麻婆豆腐</span>
               <span class="tag">麻辣</span>
               <p>以麻辣鲜香著称，善用辣椒、花椒，一菜一格、百菜百味享誉海内外。</p>
             </div>
           </a>
 
           <!-- 粤菜：第二行占两列 -->
-          <a class="cuisine-card card-yue" href="https://baike.baidu.com/item/粤菜" target="_blank">
-            <img src="https://picsum.photos/seed/yuecai/700/400" alt="粤菜">
+          <a class="cuisine-card card-yue" href="https://baike.baidu.com/item/%E7%B2%A4%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img0.baidu.com/it/u=1909483569,3144491496&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=668&amp;h=500"
+                 data-fallback="https://img1.baidu.com/it/u=2379702993,2320721824&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=889&amp;h=500"
+                 data-label="粤菜" alt="粤菜代表菜白切鸡，皮黄肉白，配姜葱蘸料"
+                 width="668" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>粤菜</h3>
+              <span class="dish">代表菜 · 白切鸡</span>
               <span class="tag">清鲜</span>
               <p>讲究清淡鲜美、原汁原味，选料精细、技法多变，点心与烧腊闻名遐迩。</p>
             </div>
           </a>
 
           <!-- 苏菜：第二行占一列 -->
-          <a class="cuisine-card card-su" href="https://baike.baidu.com/item/苏菜" target="_blank">
-            <img src="https://picsum.photos/seed/sucai/400/400" alt="苏菜">
+          <a class="cuisine-card card-su" href="https://baike.baidu.com/item/%E8%8B%8F%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img2.baidu.com/it/u=2051647850,3624353390&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                 data-fallback="https://img0.baidu.com/it/u=2909638215,790891835&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800"
+                 data-label="苏菜" alt="苏菜代表菜松鼠鳜鱼，鱼身炸成松鼠花刀，浇上酸甜酱汁"
+                 width="667" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>苏菜</h3>
+              <span class="dish">代表菜 · 松鼠鳜鱼</span>
               <span class="tag">清雅</span>
               <p>四季有别，刀法考究，口味平和，善用河鲜，讲究造型与意境之美。</p>
             </div>
           </a>
 
           <!-- 浙菜：第三行占一列 -->
-          <a class="cuisine-card card-zhe" href="https://baike.baidu.com/item/浙菜" target="_blank">
-            <img src="https://picsum.photos/seed/zhecai/400/400" alt="浙菜">
+          <a class="cuisine-card card-zhe" href="https://baike.baidu.com/item/%E6%B5%99%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img0.baidu.com/it/u=2363664367,2749314571&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1204&amp;h=800"
+                 data-fallback="https://img2.baidu.com/it/u=1677397652,3057856779&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=839&amp;h=500"
+                 data-label="浙菜" alt="浙菜代表菜东坡肉，酱红油亮，酥而不碎"
+                 width="1204" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>浙菜</h3>
+              <span class="dish">代表菜 · 东坡肉</span>
               <span class="tag">鲜美</span>
               <p>以杭州、宁波、绍兴风味为代表，讲究清爽鲜嫩，善用山珍海味。</p>
             </div>
           </a>
 
           <!-- 闽菜：第三行占一列 -->
-          <a class="cuisine-card card-min" href="https://baike.baidu.com/item/闽菜" target="_blank">
-            <img src="https://picsum.photos/seed/mincai/400/400" alt="闽菜">
+          <a class="cuisine-card card-min" href="https://baike.baidu.com/item/%E9%97%BD%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img1.baidu.com/it/u=3097048804,164218711&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1066&amp;h=800"
+                 data-fallback="https://img0.baidu.com/it/u=3458387630,967945015&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=750&amp;h=500"
+                 data-label="闽菜" alt="闽菜代表菜佛跳墙，坛中盛着海味与山珍"
+                 width="1066" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>闽菜</h3>
+              <span class="dish">代表菜 · 佛跳墙</span>
               <span class="tag">鲜美香醇</span>
               <p>以福州菜为代表，讲究汤浓汁稠、清鲜和醇，善用糖醋与药膳调味。</p>
             </div>
           </a>
 
           <!-- 湘菜：第三行占一列 -->
-          <a class="cuisine-card card-xiang" href="https://baike.baidu.com/item/湘菜" target="_blank">
-            <img src="https://picsum.photos/seed/xiangcai/400/400" alt="湘菜">
+          <a class="cuisine-card card-xiang" href="https://baike.baidu.com/item/%E6%B9%98%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img0.baidu.com/it/u=272455409,2146741629&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1189&amp;h=800"
+                 data-fallback="https://img0.baidu.com/it/u=2750013102,602597238&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=750&amp;h=500"
+                 data-label="湘菜" alt="湘菜代表菜剁椒鱼头，红剁椒铺满整个鱼头"
+                 width="1189" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>湘菜</h3>
+              <span class="dish">代表菜 · 剁椒鱼头</span>
               <span class="tag">香辣</span>
               <p>以辣味闻名，注重香、辣、鲜、甜的交融，口味浓重，令人回味无穷。</p>
             </div>
           </a>
 
           <!-- 徽菜：第三行占一列 -->
-          <a class="cuisine-card card-hui" href="https://baike.baidu.com/item/徽菜" target="_blank">
-            <img src="https://picsum.photos/seed/huicai/400/400" alt="徽菜">
+          <a class="cuisine-card card-hui" href="https://baike.baidu.com/item/%E5%BE%BD%E8%8F%9C" target="_blank" rel="noopener">
+            <img src="https://img1.baidu.com/it/u=516959917,2335213818&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=1313&amp;h=800"
+                 data-fallback="https://img1.baidu.com/it/u=2228732982,2142025379&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                 data-label="徽菜" alt="徽菜代表菜臭鳜鱼，鱼身浸在红亮的汤汁中"
+                 width="1313" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div class="card-info">
               <h3>徽菜</h3>
+              <span class="dish">代表菜 · 臭鳜鱼</span>
               <span class="tag">咸鲜醇厚</span>
               <p>注重火功，讲究原汁原味，善用火腿与山珍，口味偏重、酥香浓郁。</p>
             </div>
@@ -149,7 +185,8 @@
       </div>
     </div>
     <div class="copyright">
-      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <p>© <span id="year">2026</span> 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <span class="made-in">图片 / 音频 / 视频均为外部站点引用</span>
     </div>
   </footer>
 

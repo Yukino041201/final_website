@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="味溯·中华 - 节令食俗">
+  <meta name="description" content="味溯·中华 - 节令食俗：青团、粽子、月饼、饺子、腊八粥，顺应四时的中国味道">
+  <meta name="theme-color" content="#B22222">
   <title>味溯·中华 - 节令食俗</title>
   <!-- 引入页面所需样式 -->
   <link rel="stylesheet" href="css/base.css">
@@ -12,13 +13,15 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/to-top.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://img0.baidu.com" crossorigin>
+  <link rel="preconnect" href="https://img2.baidu.com" crossorigin>
 </head>
 <body>
 
   <!-- ======================= 固定导航栏 ======================= -->
   <header class="navbar">
     <div class="logo">
-      <span class="logo-icon">🥢</span>
+      <span class="logo-icon">味</span>
       <div class="logo-text">
         <h1>味溯·中华</h1>
         <p>舌尖上的文化记忆</p>
@@ -39,16 +42,23 @@
 
   <main>
     <!-- ======================= 节令美食水平滚动区域 ======================= -->
-    <section class="festival-section">
+    <section class="festival-section" id="festivals">
       <div class="container">
+        <span class="section-kicker">四时有序</span>
         <h2 class="section-title">节令食俗</h2>
         <p class="section-subtitle">顺应四时节气，品味岁时的味道 · 左右滑动查看更多</p>
 
-        <!-- 水平瀑布流滚动容器 -->
+        <!-- 水平瀑布流滚动容器：每张卡片的图片均为对应节令美食 -->
         <div class="festival-scroll">
           <!-- 春季：青团 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/qingtuan/400/300" alt="青团">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://img0.baidu.com/it/u=3161151640,2457573031&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=890&amp;h=500"
+                   data-fallback="https://img2.baidu.com/it/u=3791986240,931404659&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=1067&amp;h=800"
+                   data-label="青团" alt="清明时节的青团，碧绿的糯米团子摆在盘中"
+                   width="890" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">清明</span>
+            </div>
             <div class="card-body">
               <h3>青团 · 清明</h3>
               <p>用艾草汁染绿的糯米团子，清香软糯，用于清明祭祖与踏青尝鲜。</p>
@@ -57,8 +67,14 @@
           </div>
 
           <!-- 端午：粽子 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/zongzi/400/300" alt="粽子">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://img0.baidu.com/it/u=4192828244,447382724&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800"
+                   data-fallback="https://img1.baidu.com/it/u=1418448984,2627565611&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                   data-label="粽子" alt="端午节的粽子，箬叶包裹、棉线捆扎，整齐码在盘中"
+                   width="1200" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">端午</span>
+            </div>
             <div class="card-body">
               <h3>粽子 · 端午</h3>
               <p>糯米包裹馅料再用箬叶包扎蒸熟，纪念屈原，寄托家国情怀。</p>
@@ -67,8 +83,14 @@
           </div>
 
           <!-- 中秋：月饼 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/yuebing/400/300" alt="月饼">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://gips1.baidu.com/it/u=2158362242,850616940&amp;fm=3074&amp;app=3074&amp;f=JPEG?w=1280&amp;h=930&amp;type=normal&amp;func="
+                   data-fallback="https://img2.baidu.com/it/u=888843892,3176117274&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1422&amp;h=800"
+                   data-label="月饼" alt="中秋月饼与茶具、柿子同席，寓意团圆"
+                   width="1280" height="930" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">中秋</span>
+            </div>
             <div class="card-body">
               <h3>月饼 · 中秋</h3>
               <p>圆月象征团圆，月饼寓意阖家相聚，是中秋赏月必备之美食。</p>
@@ -77,18 +99,30 @@
           </div>
 
           <!-- 冬至：饺子 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/jiaozi/400/300" alt="饺子">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://img2.baidu.com/it/u=3293384443,2622705858&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1279&amp;h=800"
+                   data-fallback="https://img1.baidu.com/it/u=3417901119,40020276&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=778&amp;h=500"
+                   data-label="饺子" alt="白瓷盘中的水饺，旁配一碗蘸醋"
+                   width="1279" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">冬至</span>
+            </div>
             <div class="card-body">
               <h3>饺子 · 冬至</h3>
-              <p>馅料丰富多样，"更岁交子"象征辞旧迎新，是节庆餐桌主角。</p>
+              <p>馅料丰富多样，“更岁交子”象征辞旧迎新，是节庆餐桌主角。</p>
               <span class="season">冬至及春节</span>
             </div>
           </div>
 
           <!-- 腊八：腊八粥 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/laba/400/300" alt="腊八粥">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://img2.baidu.com/it/u=2565676606,248800148&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=750&amp;h=500"
+                   data-fallback="https://img2.baidu.com/it/u=314147692,3715048478&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                   data-label="腊八粥" alt="一碗腊八粥，红枣、桂圆与米粒浓稠交融"
+                   width="750" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">腊八</span>
+            </div>
             <div class="card-body">
               <h3>腊八粥 · 腊八</h3>
               <p>多种谷物干果熬制而成，驱寒暖身，寓意丰收吉祥、诸事粥全。</p>
@@ -97,8 +131,14 @@
           </div>
 
           <!-- 立秋：贴秋膘 -->
-          <div class="festival-card">
-            <img src="https://picsum.photos/seed/qiubiao/400/300" alt="贴秋膘">
+          <div class="festival-card reveal">
+            <div class="img-wrap">
+              <img src="https://img1.baidu.com/it/u=2918553143,2209468203&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1422&amp;h=800"
+                   data-fallback="https://img1.baidu.com/it/u=184291155,745298488&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1067&amp;h=800"
+                   data-label="贴秋膘" alt="立秋贴秋膘的红烧肉，色泽红亮、肥瘦相间"
+                   width="1422" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="season-badge">立秋</span>
+            </div>
             <div class="card-body">
               <h3>贴秋膘 · 立秋</h3>
               <p>立秋时节进补贴膘，以炖肉、烙饼等温热之物补充夏日消耗。</p>
@@ -106,6 +146,7 @@
             </div>
           </div>
         </div>
+        <p class="festival-hint">← 左右滑动查看更多 →</p>
       </div>
     </section>
   </main>
@@ -129,7 +170,8 @@
       </div>
     </div>
     <div class="copyright">
-      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <p>© <span id="year">2026</span> 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <span class="made-in">图片 / 音频 / 视频均为外部站点引用</span>
     </div>
   </footer>
 

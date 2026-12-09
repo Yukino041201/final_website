@@ -7,7 +7,7 @@
 @media (max-width: 768px) {
   /* 导航栏变为汉堡菜单 */
   .hamburger {
-    display: block;
+    display: flex;
     z-index: 1000;
   }
 
@@ -17,36 +17,59 @@
     left: 0;
     right: 0;
     flex-direction: column;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     padding: 20px 0;
     gap: 20px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 24px rgba(43, 35, 32, 0.12);
     /* 默认收起 */
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease;
+    transition: max-height 0.4s var(--ease);
   }
 
   /* 勾选汉堡复选框时展开菜单 */
   .menu-toggle:checked ~ .nav-links {
-    max-height: 400px;
-    /* 强化展开时的背景区分 */
-    background: rgba(255, 255, 255, 0.98) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
+    max-height: 420px;
   }
 
-  /* 首页轮播图高度 60vh */
-  .carousel,
-  .slide {
+  /* 平板下的轮播高度 60vh */
+  .banner {
     height: 60vh;
+    min-height: 360px;
+    border-radius: 0 0 22px 22px;
+  }
+
+  /* 轮播文案缩小，避免溢出 */
+  .slide-caption {
+    left: 6%;
+    right: 6%;
+    bottom: 62px;
+  }
+
+  .slide-caption p {
+    font-size: 15px;
   }
 
   /* 四列 Grid 变为三列 */
   .cuisine-grid {
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 240px;
+    grid-auto-rows: 230px;
+    gap: 14px;
+  }
+
+  /* 平板下取消特殊跨列，统一为常规卡片 */
+  .card-lu { grid-column: 1 / 3; grid-row: 1; }
+  .card-chuan { grid-column: 3; grid-row: 1 / 3; }
+  .card-yue { grid-column: 1 / 3; grid-row: 2; }
+  .card-su { grid-column: auto; grid-row: auto; }
+  .card-zhe,
+  .card-min,
+  .card-xiang,
+  .card-hui {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   /* 节令水平滚动在平板继续保留 */
@@ -54,16 +77,63 @@
     flex-wrap: nowrap;
     overflow-x: auto;
   }
+
+  /* 音频卡片改为上下结构 */
+  .audio-card {
+    grid-template-columns: 150px 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  /* 图片展示区两列 */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* 页脚改为单列排布 */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  /* 表单改为单列 */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .contact-form {
+    padding: 32px 24px;
+  }
 }
 
 /* ---------- 手机：480px 以下 ---------- */
 @media (max-width: 480px) {
   body {
-    padding-top: 60px;
+    padding-top: 62px;
   }
 
   .navbar {
-    padding: 12px 20px;
+    padding: 10px 16px;
+  }
+
+  .navbar.scrolled {
+    padding: 8px 16px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+
+  .logo-text h1 {
+    font-size: 18px;
+  }
+
+  .logo-text p {
+    display: none;          /* 小屏隐藏副标题，节省空间 */
   }
 
   /* 所有 Grid 变为单列 */
@@ -71,47 +141,203 @@
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
   }
+
   .cuisine-card,
-  .cuisine-card.wide,
-  .cuisine-card.tall {
+  .card-lu,
+  .card-chuan,
+  .card-yue,
+  .card-su,
+  .card-zhe,
+  .card-min,
+  .card-xiang,
+  .card-hui {
     grid-column: auto !important;
     grid-row: auto !important;
-    min-height: 240px;
+    min-height: 230px;
+    height: 230px;
   }
+
+  /* 单列下文字常显 */
+  .card-info {
+    transform: none;
+  }
+
   .gallery-grid {
     grid-template-columns: 1fr;
   }
 
-  /* 导航菜单全屏下拉 */
+  /* 导航菜单全屏下拉（仅在勾选汉堡菜单时展开） */
   .nav-links {
     top: 0;
-    min-height: 100vh;
-    justify-content: center;
+    padding-top: 90px;
     font-size: 20px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.98);
   }
+
   .menu-toggle:checked ~ .nav-links {
     max-height: 100vh;
+    min-height: 100vh;
   }
 
   /* 图片高度自适应 */
-  .slide img,
-  .gallery-card img,
-  .cuisine-card img {
-    height: auto;
-  }
-
-  /* banner 高度自适应内容 */
-  .carousel,
   .slide {
-    height: auto;
-    min-height: 200px;
+    background-position: center;
   }
 
-  /* 回到顶部按钮略微缩小 */
+  /* banner 固定为视口比例高度，文案改为底部对齐 */
+  .banner {
+    height: 62vh;
+    min-height: 360px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .slide-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    padding: 0 22px;
+    max-width: none;
+  }
+
+  .slide-caption h2 {
+    font-size: 30px;
+    letter-spacing: 4px;
+  }
+
+  .slide-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .slide-caption p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .slide-cta {
+    margin-top: 16px;
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  /* 视频区与音频区在小屏收紧内边距 */
+  .media-section {
+    margin-top: 56px;
+    padding: 0 14px;
+  }
+
+  .media-wrapper {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .play-btn {
+    width: 64px;
+    height: 64px;
+    font-size: 20px;
+  }
+
+  .play-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  /* 音频卡片改为单列，封面居中 */
+  .audio-area {
+    padding: 0 14px;
+  }
+
+  .audio-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding: 18px;
+  }
+
+  .audio-poster {
+    max-width: 190px;
+  }
+
+  .audio-title {
+    font-size: 21px;
+  }
+
+  /* 手风琴：图片取消浮动，改为整幅展示 */
+  .accordion summary {
+    font-size: 20px;
+    padding: 16px 18px;
+  }
+
+  .accordion .content {
+    padding: 4px 18px 20px;
+  }
+
+  .accordion .content img {
+    float: none;
+    width: 100%;
+    height: 160px;
+    margin: 0 0 14px;
+  }
+
+  /* 表格与表单收紧 */
+  .contact-form {
+    padding: 26px 18px;
+    border-radius: 20px;
+  }
+
+  .form-actions button {
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  /* 返回顶部按钮略微缩小 */
   .to-top {
     width: 44px;
     height: 44px;
     bottom: 20px;
     right: 20px;
+  }
+
+  /* 引言与数据条缩小 */
+  .intro-quote {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .intro-stats {
+    gap: 12px;
+    margin-top: 34px;
+    padding-top: 26px;
+  }
+
+  .stat b {
+    font-size: 28px;
+  }
+
+  .stat span {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .copyright {
+    justify-content: center;
+    text-align: center;
   }
 }

@@ -1,19 +1,19 @@
 /* ==========================================================
-   首页区块 home.css —�?轮播 banner、视频区、文化介绍、图片展�?
+   首页区块 home.css —— 轮播 banner / 影视赏析 / 文化介绍 / 图片展示
+   图片均为外部图床引用（百度图片 CDN），无需本地素材
    ========================================================== */
 
 /* ---------- 全屏轮播 Banner ---------- */
 .banner {
-  /* 顶部导航以下全屏显示（因�?body �?padding-top 70px�?*/
-  max-width: 1200px;
-  margin: 0 auto 0;
-  height: calc(100vh - 70px);
-  min-height: 420px;
   position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* 顶部导航以下尽量撑满首屏，同时限制最高高度 */
+  height: clamp(420px, calc(100vh - 70px), 720px);
   overflow: hidden;
-  /* 添加微妙的渐变背景，提升层次�?*/
-  background: 
-    linear-gradient(135deg, rgba(178,34,34,0.03) 0%, var(--light) 50%, rgba(248,244,236,0.8) 100%);
+  border-radius: 0 0 30px 30px;
+  background: var(--ink);
+  box-shadow: var(--shadow-lg);
 }
 
 /* 轮播容器 */
@@ -24,43 +24,100 @@
   overflow: hidden;
 }
 
-/* 幻灯片轨�?*/
+/* 幻灯片轨道 */
 .slides {
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s ease;
+  transition: transform 0.75s var(--ease);
+  will-change: transform;
 }
 
-/* 单张幻灯�?*/
+/* 单张幻灯片：图片由行内 background-image 提供 */
 .slide {
+  position: relative;
   flex: 0 0 100%;
   height: 100%;
   background-size: cover;
   background-position: center;
-  position: relative;
+  background-repeat: no-repeat;
 }
 
-/* 幻灯片上的文字叠�?*/
+/* 底部压暗层，保证标题在亮色图片上依然清晰 */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 12, 10, 0.42) 0%, rgba(18, 12, 10, 0.06) 38%, rgba(18, 12, 10, 0.74) 100%);
+}
+
+/* 幻灯片上的文字层：左对齐，更接近画册排版 */
 .slide-caption {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 60px;
-  text-align: center;
+  left: 6%;
+  right: 6%;
+  bottom: 76px;
+  z-index: 2;
+  max-width: 620px;
   color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 小标题：金色短横线 + 序号 */
+.slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+}
+
+.slide-kicker::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--gold-soft);
+  display: inline-block;
 }
 
 .slide-caption h2 {
   color: #fff;
-  font-size: 44px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: 6px;
+  line-height: 1.25;
 }
 
 .slide-caption p {
-  color: #f5ecd7;
-  font-size: 18px;
-  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  letter-spacing: 1px;
+  margin-top: 14px;
+}
+
+/* 轮播内的行动按钮 */
+.slide-cta {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 10px 26px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.slide-cta:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2b2320;
 }
 
 /* 左右切换按钮 */
@@ -68,131 +125,368 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.6);
-  border: none;
-  font-size: 30px;
   width: 46px;
   height: 46px;
   border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  color: var(--primary);
-  transition: background 0.3s ease;
   z-index: 5;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .carousel-btn:hover {
   background: var(--gold);
-  color: #fff;
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.06);
 }
 
-.carousel-btn.prev { left: 18px; }
-.carousel-btn.next { right: 18px; }
+.carousel-btn.prev { left: 20px; }
+.carousel-btn.next { right: 20px; }
 
-/* 轮播指示�?*/
+/* 轮播指示点：改为短条形，视觉更现代 */
 .carousel-dots {
   position: absolute;
-  bottom: 20px;
+  bottom: 26px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 8px;
   z-index: 5;
 }
 
 .dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
+  width: 26px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: width 0.3s var(--ease), background 0.3s var(--ease);
 }
 
 .dot.active {
+  width: 44px;
   background: var(--gold);
-  transform: scale(1.2);
 }
 
-/* ---------- 媒体（视频播放）�?---------- */
+/* 右下角页码与顶部进度条 */
+.carousel-counter {
+  position: absolute;
+  right: 26px;
+  bottom: 20px;
+  z-index: 5;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.carousel-counter strong {
+  color: #fff;
+  font-size: 19px;
+}
+
+.carousel-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 6;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transition: width 0.2s linear;
+}
+
+/* ---------- 影视赏析（视频区） ---------- */
 .media-section {
   max-width: 1200px;
-  margin: 80px auto;              /* 增加上下_margin，让视频区“下沉”并留出更多呼吸空间 */
+  margin: 88px auto 20px;
   padding: 0 20px;
-  /* 轻微的卡片背景，区分�?body 全局背景 */
-  background: var(--light);
-  border-radius: 20px;
-  padding: 20px;
 }
 
+/* 播放器外框：宣纸白卡片 + 金色描边 */
 .media-wrapper {
-  max-width: 900px;
+  position: relative;
+  max-width: 1040px;
   margin: 0 auto;
-  background: #fff;
-  border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  border: 1px solid rgba(212, 163, 74, 0.35);
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
 }
 
-/* 视频�?100%，高度自适应 */
-.media-wrapper video {
+/* 16:9 放映舞台，保证不同屏幕比例下都不变形 */
+.video-stage {
+  position: relative;
   width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 14px;
-  background: #000;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0a09;
 }
 
-/* ---------- 文化介绍文字�?---------- */
+.video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 2;
+}
+
+/* 封面层：未播放时展示图与播放按钮 */
+.video-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background-color: #0d0a09;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+}
+
+/* 封面压暗，突出播放按钮 */
+.video-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 8, 7, 0.38), rgba(12, 8, 7, 0.72));
+}
+
+/* 圆形播放按钮 */
+.play-btn {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #ffffff, rgba(255, 255, 255, 0.82));
+  color: var(--primary);
+  font-size: 26px;
+  padding-left: 6px;              /* 三角形视觉居中 */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.video-poster:hover .play-btn {
+  transform: scale(1.08);
+  box-shadow: 0 20px 48px rgba(212, 163, 74, 0.45);
+}
+
+/* 封面上的文案与信息角标 */
+.play-label {
+  position: relative;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.video-chip {
+  position: absolute;
+  z-index: 2;
+  padding: 5px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.video-chip.tl { top: 16px; left: 16px; }
+.video-chip.tr { top: 16px; right: 16px; }
+
+/* 播放中：封面淡出并移出交互 */
+.video-stage.is-playing .video-poster {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 加载与失败提示 */
+.video-status {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(20, 14, 12, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.video-status.is-visible {
+  display: flex;
+}
+
+.video-status a {
+  color: var(--gold-soft);
+  text-decoration: underline;
+}
+
+/* 视频下方的标题与说明 */
+.media-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 8px 4px;
+}
+
+.media-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.media-desc {
+  max-width: 640px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.media-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8a6a25;
+  background: rgba(212, 163, 74, 0.13);
+  border: 1px solid rgba(212, 163, 74, 0.38);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+/* “前往外部站点观看”链接 */
+.media-link {
+  flex: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+/* ---------- 文化介绍文字 ---------- */
 .intro {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 40px 20px;
+  max-width: 980px;
+  margin: 72px auto 0;
+  padding: 0 20px;
   text-align: center;
-  /* 半透明背景卡片感，区分�?body */
-  background: rgba(255, 255, 255, 0.7);
-  border-radius: 20px;
+}
+
+/* 引言：用衬线字与金色短线开场 */
+.intro-quote {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: var(--primary);
+  margin-bottom: 26px;
+}
+
+.intro-quote span {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .intro p {
   font-size: 16px;
-  line-height: 2;
+  line-height: 2.15;
   text-align: justify;
   text-indent: 2em;
-  margin-top: 20px;
 }
 
-/* ---------- 图片展示区域（饺�?月饼/粽子�?---------- */
+/* 数据条：用三个数字收束段落，增强版面节奏 */
+.intro-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.stat b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 42px;
+  line-height: 1;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* ---------- 特色美食掠影（4:3 图片展示） ---------- */
 .gallery {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px 60px;
+  padding: 84px 20px 90px;
 }
 
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: 28px;
 }
 
 .gallery-card {
-  border-radius: 18px;
-  overflow: hidden;
+  position: relative;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(43, 35, 32, 0.05);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
 .gallery-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 26px rgba(178, 34, 34, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
-/* 图片宽高�?4:3 */
+/* 图片框：4:3 比例，避免图片加载前后跳动 */
 .gallery-card .img-box {
   position: relative;
   width: 100%;
-  padding-top: 72%;          /* 4:3 比例 */
+  padding-top: 72%;
   overflow: hidden;
+  background: #efe8dc;
 }
 
 .gallery-card img {
@@ -202,18 +496,62 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+/* 图片底部渐变，让角标更清晰 */
+.gallery-card .img-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(20, 14, 12, 0.42));
+  pointer-events: none;
+}
+
+/* 左上角节令标签 */
+.dish-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--primary);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 .gallery-card .caption {
-  padding: 16px 18px;
-  text-align: center;
+  padding: 20px 22px 26px;
+  text-align: left;
 }
 
 .gallery-card .caption h3 {
-  font-size: 20px;
-  margin-bottom: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* 菜名前的金色序号 */
+.gallery-card .caption h3 em {
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--gold);
 }
 
 .gallery-card .caption p {
   font-size: 14px;
+  line-height: 1.85;
+  color: var(--muted);
 }

@@ -1,55 +1,95 @@
 /* ==========================================================
-   页脚样式 footer.css —— 版权声明、制作人、联系方式
+   页脚样式 footer.css —— 版权声明、制作团队、联系方式
+   深墨底色 + 暖金点缀，与页头呼应
    ========================================================== */
 
 .site-footer {
-  margin-top: 60px;
-  background: var(--dark);          /* 深色背景 */
-  color: #cfcfcf;
-  padding: 40px 0 20px;
+  position: relative;
+  margin-top: 70px;
+  padding: 56px 0 22px;
+  color: #cfc7bf;
+  background:
+    radial-gradient(900px 380px at 12% 0%, rgba(212, 163, 74, 0.14), transparent 60%),
+    linear-gradient(180deg, #241d1a, #171210);
+  overflow: hidden;
+}
+
+/* 顶部一道金色细线，作为页面收束 */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .footer-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 40px;
 }
 
 .footer-col h4 {
-  color: var(--gold);               /* 金色小标题 */
-  margin-bottom: 14px;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+/* 小标题前的金色短线 */
+.footer-col h4::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--gold);
 }
 
 .footer-col p {
-  color: #cfcfcf;
+  color: #cfc7bf;
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 2;
 }
 
 .footer-col a {
-  color: #cfcfcf;
-  transition: color 0.3s ease;
+  color: #e3d7c8;
+  border-bottom: 1px solid rgba(212, 163, 74, 0.4);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .footer-col a:hover {
   color: var(--gold);
+  border-color: var(--gold);
 }
 
 /* 版权信息栏 */
 .copyright {
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 30px;
-  padding-top: 18px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 18px 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   font-size: 13px;
-  color: #9a9a9a;
+  color: #9a8f86;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .copyright a {
   color: var(--gold);
+}
+
+.copyright .made-in {
+  letter-spacing: 2px;
+  color: #7d736b;
 }

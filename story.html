@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="味溯·中华 - 美食故事">
+  <meta name="description" content="味溯·中华 - 美食故事：饺子、月饼、粽子、腊八粥背后的文化记忆">
+  <meta name="theme-color" content="#B22222">
   <title>味溯·中华 - 美食故事</title>
   <!-- 引入页面所需样式 -->
   <link rel="stylesheet" href="css/base.css">
@@ -12,13 +13,15 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/to-top.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://img1.baidu.com" crossorigin>
+  <link rel="preconnect" href="https://img2.baidu.com" crossorigin>
 </head>
 <body>
 
   <!-- ======================= 固定导航栏 ======================= -->
   <header class="navbar">
     <div class="logo">
-      <span class="logo-icon">🥢</span>
+      <span class="logo-icon">味</span>
       <div class="logo-text">
         <h1>味溯·中华</h1>
         <p>舌尖上的文化记忆</p>
@@ -38,49 +41,84 @@
   </header>
 
   <main>
-    <!-- ======================= 音频播放区域 ======================= -->
-    <section class="audio-area">
-      <div class="audio-card">
-        <h2 class="section-title">品茗听曲</h2>
-        <!-- 音频：使用在线古琴样本， fallback：本地文本提示 -->
-        <audio controls preload="metadata" aria-label="古琴高山流水选段">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/singer.mp3" type="audio/mpeg">
-          您的浏览器不支持 audio 标签，或请在本地添加 media/guqin.mp3 以欣赏古琴曲。
-        </audio>
-        <!-- 音频文字说明 -->
-        <p class="audio-caption">🎶 古琴·高山流水选段</p>
+    <!-- ======================= 古琴音频播放区域 ======================= -->
+    <section class="audio-area" id="audio">
+      <div class="audio-card" id="guqinCard">
+        <!-- 左：古琴封面图（外部引用） -->
+        <div class="audio-poster">
+          <img src="https://gips0.baidu.com/it/u=1879204898,3231852872&amp;fm=3074&amp;app=3074&amp;f=JPEG?w=1600&amp;h=1172&amp;type=normal&amp;func=T"
+               data-fallback="https://img1.baidu.com/it/u=1435167859,517678347&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1118&amp;h=800"
+               data-label="古琴" alt="古琴特写，七弦横陈于琴桌之上"
+               width="1600" height="1172" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <span class="audio-badge">古琴 · 人类非遗</span>
+        </div>
+
+        <!-- 右：音频播放器与曲目信息 -->
+        <div class="audio-info">
+          <span class="section-kicker" style="text-align:left;text-indent:0;">品茗听曲</span>
+          <h2 class="audio-title">平沙落雁</h2>
+          <p class="audio-sub">古琴独奏 · 吕宏望 演奏</p>
+
+          <!-- 音频：外部站点（中国非物质文化遗产网）的古琴曲，直链引用 -->
+          <audio controls preload="metadata" aria-label="古琴曲《平沙落雁》，吕宏望演奏">
+            <source src="https://www.ihchina.cn/Uploads/File/2018/11/23/u5bf7ba1bcde2e.mp3" type="audio/mpeg">
+            您的浏览器不支持 audio 标签，可直接访问中国非物质文化遗产网收听该曲目。
+          </audio>
+
+          <!-- 音频文字说明 -->
+          <p class="audio-caption">🎶 古琴·《平沙落雁》选段</p>
+          <p class="audio-source">音源：中国非物质文化遗产网 · 中国非物质文化遗产数字博物馆（外部引用）</p>
+
+          <!-- 播放中的律动装饰条 -->
+          <div class="audio-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- 加载失败提示（由脚本控制显示） -->
+          <p class="audio-alert" role="status">
+            音频加载失败，请检查网络连接，或
+            <a href="https://www.ihchina.cn/music_detail/7292.html" target="_blank" rel="noopener">前往来源页面收听 ↗</a>
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- ======================= 手风琴故事区域 ======================= -->
-    <section class="story-section">
+    <section class="story-section" id="stories">
       <div class="container">
+        <span class="section-kicker">一箸千秋</span>
         <h2 class="section-title">美食故事</h2>
         <p class="section-subtitle">点击面板右侧箭头展开，聆听美食背后的文化记忆</p>
 
         <div class="accordion">
           <!-- 面板一：饺子的千年传说 -->
-          <details>
-            <summary>饺子的千年传说</summary>
+          <details open>
+            <summary><span class="idx">壹</span>饺子的千年传说</summary>
             <div class="content">
-              <img src="https://picsum.photos/seed/jiaozi2/180/120" alt="饺子">
+              <img src="https://img2.baidu.com/it/u=3293384443,2622705858&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1279&amp;h=800"
+                   data-fallback="https://img1.baidu.com/it/u=3417901119,40020276&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=778&amp;h=500"
+                   data-label="饺子" alt="一盘热气腾腾的饺子"
+                   width="1279" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               <p>
                 相传饺子由东汉医圣张仲景首创。寒冬时节，他心系贫苦百姓冻伤的耳朵，
-                便用面皮包裹驱寒的羊肉、辣椒，做成"娇耳"分发给众人，治愈了冻伤的百姓。
+                便用面皮包裹驱寒的羊肉、辣椒，做成“娇耳”分发给众人，治愈了冻伤的百姓。
                 此后这一做法流传开来，演变为今日的饺子。每逢冬至与春节，家家户户包饺子、
-                吃饺子，"更岁交子"的寓意让饺子成为辞旧迎新、阖家团圆最温暖的象征。
+                吃饺子，“更岁交子”的寓意让饺子成为辞旧迎新、阖家团圆最温暖的象征。
               </p>
             </div>
           </details>
 
           <!-- 面板二：月饼与中秋起义 -->
           <details>
-            <summary>月饼与中秋起义</summary>
+            <summary><span class="idx">贰</span>月饼与中秋起义</summary>
             <div class="content">
-              <img src="https://picsum.photos/seed/yuebing2/180/120" alt="月饼">
+              <img src="https://img1.baidu.com/it/u=1487611321,2307920720&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=751&amp;h=500"
+                   data-fallback="https://img0.baidu.com/it/u=2691618685,2611682514&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=750&amp;h=500"
+                   data-label="月饼" alt="圆形月饼，象征中秋团圆"
+                   width="751" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               <p>
                 相传元末之时，百姓不堪忍受暴政。朱元璋在月饼中暗藏约定起义时间的纸条，
-                借"送月饼"的名义传递消息，最终成功发动起义。此后每逢中秋，人们便以月饼
+                借“送月饼”的名义传递消息，最终成功发动起义。此后每逢中秋，人们便以月饼
                 寄托团圆之意，也纪念这段机智果敢的抗争历史。圆月饼、圆月亮，圆圆满满，
                 成了中国人中秋之夜最美的祈愿。
               </p>
@@ -89,9 +127,12 @@
 
           <!-- 面板三：粽子的屈原之思 -->
           <details>
-            <summary>粽子的屈原之思</summary>
+            <summary><span class="idx">叁</span>粽子的屈原之思</summary>
             <div class="content">
-              <img src="https://picsum.photos/seed/zongzi2/180/120" alt="粽子">
+              <img src="https://img0.baidu.com/it/u=4192828244,447382724&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800"
+                   data-fallback="https://img1.baidu.com/it/u=1418448984,2627565611&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                   data-label="粽子" alt="箬叶包裹的粽子"
+                   width="1200" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               <p>
                 战国时期，爱国诗人屈原投汨罗江殉国。百姓闻讯后纷纷划船相救，并以竹筒
                 贮粮投入江中，希望鱼虾不伤其躯。这一习俗绵延两千余年，演变为端午竞渡、
@@ -103,13 +144,16 @@
 
           <!-- 面板四：腊八粥的佛缘 -->
           <details>
-            <summary>腊八粥的佛缘</summary>
+            <summary><span class="idx">肆</span>腊八粥的佛缘</summary>
             <div class="content">
-              <img src="https://picsum.photos/seed/laba2/180/120" alt="腊八粥">
+              <img src="https://img2.baidu.com/it/u=2565676606,248800148&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=750&amp;h=500"
+                   data-fallback="https://img2.baidu.com/it/u=314147692,3715048478&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                   data-label="腊八粥" alt="一碗浓稠的腊八粥"
+                   width="750" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               <p>
                 相传释迦牟尼成道前，曾得一牧羊女以杂粮熬粥相济，终在腊月初八悟道成佛。
                 为纪念这一因缘，佛门弟子于每年腊八以多种谷物、干果熬粥供佛，并施与众生，
-                称"腊八粥"。随后这一习俗传至民间，人们于腊八之日共饮暖粥，寓意祛病消灾、
+                称“腊八粥”。随后这一习俗传至民间，人们于腊八之日共饮暖粥，寓意祛病消灾、
                 五谷丰登，也传递着温润人心的善意与祝福。
               </p>
             </div>
@@ -138,7 +182,8 @@
       </div>
     </div>
     <div class="copyright">
-      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <p>© <span id="year">2026</span> 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <span class="made-in">图片 / 音频 / 视频均为外部站点引用</span>
     </div>
   </footer>
 

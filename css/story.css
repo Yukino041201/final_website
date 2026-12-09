@@ -1,18 +1,193 @@
 /* ==========================================================
-   故事页面 story.css —— 手风琴折叠面板 + 音频播放器
+   故事页面 story.css —— 古琴音频区 + 手风琴故事面板
+   音频源为外部站点（中国非物质文化遗产网）的古琴曲，
+   故事配图为对应美食实拍图，均为外部引用
    ========================================================== */
 
+/* ---------- 音频播放区域 ---------- */
+.audio-area {
+  max-width: 900px;
+  margin: 44px auto 0;
+  padding: 0 20px;
+}
+
+/* 音频卡片：左封面、右播放器的两栏结构 */
+.audio-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid rgba(212, 163, 74, 0.35);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* 右上角一抹暖金光晕，弱化纯白卡片的呆板感 */
+.audio-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 163, 74, 0.22), transparent 68%);
+  pointer-events: none;
+}
+
+/* 左侧封面：古琴实拍图 */
+.audio-poster {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #efe8dc;
+  box-shadow: var(--shadow-sm);
+}
+
+.audio-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.audio-card:hover .audio-poster img {
+  transform: scale(1.04);
+}
+
+.audio-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(16, 11, 10, 0.55));
+}
+
+/* 封面角标 */
+.audio-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* 右侧信息区（置于装饰光晕之上，保证文字清晰） */
+.audio-info {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.audio-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: var(--primary);
+}
+
+.audio-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* 播放器控件：占满信息区宽度 */
+.audio-info audio {
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  outline: none;
+  border-radius: 999px;
+}
+
+/* 音频文字说明 */
+.audio-caption {
+  margin-top: 14px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--primary);
+}
+
+/* 音源与演奏者信息，交代外部引用来源 */
+.audio-source {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 播放中的律动条：纯 CSS 装饰，随音频状态启停 */
+.audio-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  margin-top: 12px;
+}
+
+.audio-eq span {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.45;
+  transition: opacity 0.3s var(--ease);
+}
+
+.audio-card.is-playing .audio-eq span {
+  opacity: 1;
+  animation: eqBounce 1s ease-in-out infinite;
+}
+
+.audio-card.is-playing .audio-eq span:nth-child(2) { animation-delay: 0.12s; }
+.audio-card.is-playing .audio-eq span:nth-child(3) { animation-delay: 0.24s; }
+.audio-card.is-playing .audio-eq span:nth-child(4) { animation-delay: 0.36s; }
+.audio-card.is-playing .audio-eq span:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes eqBounce {
+  0%, 100% { height: 6px; }
+  50%      { height: 20px; }
+}
+
+/* 音频加载失败时的提示 */
+.audio-alert {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--primary);
+  background: rgba(178, 34, 34, 0.07);
+  border: 1px solid rgba(178, 34, 34, 0.18);
+  border-radius: 10px;
+}
+
+.audio-alert.is-visible {
+  display: block;
+}
+
+/* ---------- 手风琴故事区域 ---------- */
 .story-section {
-  padding: 60px 0;
+  padding: 70px 0 40px;
 }
 
 /* 手风琴面板容器 */
 .accordion {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 /* 手风琴面板：左侧边框 8px 金色，圆角 16px */
@@ -20,28 +195,49 @@
   background: #fff;
   border-left: 8px solid var(--gold);     /* 左侧金色边框 */
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.accordion details:hover {
+  box-shadow: var(--shadow-md);
 }
 
 /* 展开时面板边框变朱红 */
 .accordion details[open] {
   border-left-color: var(--primary);
+  box-shadow: var(--shadow-md);
 }
 
 /* 面板标题：24px 加粗 */
 .accordion summary {
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--primary);
-  padding: 20px 24px;
-  cursor: pointer;
-  list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: var(--font-serif);
+  letter-spacing: 2px;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
   user-select: none;
+  transition: background 0.3s var(--ease);
+}
+
+.accordion summary:hover {
+  background: rgba(212, 163, 74, 0.07);
+}
+
+/* 面板序号：金色小字 */
+.accordion summary .idx {
+  font-family: 'PingFang SC', sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: var(--gold);
 }
 
 /* 移除默认三角箭头 */
@@ -49,12 +245,13 @@
   display: none;
 }
 
-/* 自定义三角形箭头：点击面板右侧箭头展开/折叠 */
+/* 自定义三角形箭头：固定在右侧，点击展开 / 折叠 */
 .accordion summary::after {
   content: "▾";
-  font-size: 22px;
+  margin-left: auto;
+  font-size: 20px;
   color: var(--gold);
-  transition: transform 0.3s ease;
+  transition: transform 0.35s var(--ease);
 }
 
 /* 展开时箭头旋转 */
@@ -66,8 +263,7 @@
 .accordion .content {
   padding: 4px 24px 24px;
   min-height: 160px;
-  display: grid;
-  grid-template-rows: 1fr;      /* 高度动画占位 */
+  animation: fadeSlide 0.4s var(--ease);
 }
 
 /* 内容图片：左浮动，固定宽高，圆角 */
@@ -83,47 +279,12 @@
 
 .accordion .content p {
   font-size: 15px;
-  line-height: 1.9;
-}
-
-/* 平滑过渡动画（配合 grid-template-rows 展开） */
-.accordion details .content {
-  animation: fadeSlide 0.4s ease;
+  line-height: 1.95;
+  color: var(--text);
+  text-align: justify;
 }
 
 @keyframes fadeSlide {
   from { opacity: 0; transform: translateY(-10px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- 音频播放器（居中显示） ---------- */
-.audio-area {
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;          /* 整体居中 */
-  padding: 20px 0 40px;
-}
-
-.audio-area .audio-card {
-  background: #fff;
-  border: 1px solid rgba(178, 34, 34, 0.15);
-  border-radius: 20px;
-  padding: 30px 40px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-}
-
-/* 音频控件占满卡片宽度并居中 */
-.audio-area audio {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  outline: none;
-}
-
-/* 音频文字说明 */
-.audio-caption {
-  margin-top: 16px;
-  font-size: 16px;
-  color: var(--primary);
-  letter-spacing: 1px;
 }

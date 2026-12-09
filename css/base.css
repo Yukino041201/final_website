@@ -4,16 +4,29 @@
    深色文字 #1A1A1A / 米白背景 #F8F4EC
    ========================================================== */
 
+/* ---------- 设计变量：统一配色、圆角、阴影与动效节奏 ---------- */
 :root {
   --primary: #B22222;      /* 主题朱红 */
+  --primary-deep: #8E1B1B; /* 朱红加深：用于悬停与渐变 */
   --gold: #D4A34A;         /* 暖金点缀 */
+  --gold-soft: #E8C986;    /* 浅金：用于描边与高光 */
   --dark: #1A1A1A;         /* 深色文字 */
+  --ink: #2B2320;          /* 墨色：标题与页脚底色 */
   --text: #444;            /* 段落文字 */
+  --muted: #7A6F66;        /* 次要说明文字 */
   --light: #F8F4EC;        /* 米白背景 */
   --white: #ffffff;        /* 白色 */
+  --line: rgba(178, 34, 34, 0.12);          /* 分隔线 */
+  --radius: 20px;                            /* 统一大圆角 */
+  --shadow-sm: 0 4px 14px rgba(43, 35, 32, 0.07);
+  --shadow-md: 0 10px 30px rgba(43, 35, 32, 0.10);
+  --shadow-lg: 0 20px 50px rgba(43, 35, 32, 0.16);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* 中文标题使用宋体类衬线，凸显传统文化气质 */
+  --font-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif;
 }
 
-/* 全局重置与字体设置 */
+/* ---------- 全局重置 ---------- */
 * {
   margin: 0;
   padding: 0;
@@ -23,15 +36,29 @@
 /* 宽容滚动条，避免吸底时抖动 */
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: 'PingFang SC', 'Microsoft YaHei', 'PingFang', sans-serif;
+  /* 米白底 + 两处极淡的朱红 / 暖金光晕，避免纯色背景过于简略 */
   background-color: var(--light);
+  background-image:
+    radial-gradient(1100px 520px at 8% -6%, rgba(212, 163, 74, 0.14), transparent 62%),
+    radial-gradient(900px 480px at 104% 8%, rgba(178, 34, 34, 0.09), transparent 58%);
+  background-repeat: no-repeat;
   color: var(--dark);
-  line-height: 1.7;
+  line-height: 1.75;
   /* 为固定导航栏预留顶部空间 */
   padding-top: 70px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 选中文字使用暖金，呼应主题 */
+::selection {
+  background: rgba(212, 163, 74, 0.35);
+  color: var(--ink);
 }
 
 /* 页面主体容器：最大宽度 1200px 居中 */
@@ -44,6 +71,7 @@ body {
 /* 标题使用朱红色 */
 h1, h2, h3, h4 {
   color: var(--primary);
+  line-height: 1.35;
 }
 
 /* 段落文字颜色 */
@@ -51,21 +79,54 @@ p {
   color: var(--text);
 }
 
+/* 锚点定位时避开固定导航栏 */
+[id] {
+  scroll-margin-top: 90px;
+}
+
+/* 图片默认块级显示，避免基线留白 */
+img {
+  max-width: 100%;
+  display: block;
+}
+
 /* 超链接统一样式 */
 a {
   text-decoration: none;
   color: var(--primary);
-  transition: color 0.3s ease;
+  transition: color 0.3s var(--ease);
 }
 
 a:hover {
   color: var(--gold);
 }
 
-/* 通用区块标题 */
+/* 键盘焦点可见，兼顾无障碍 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+audio:focus-visible,
+iframe:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 通用区块标题 ---------- */
+.section-kicker {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-indent: 6px;          /* 抵消末字间距，视觉居中 */
+  margin-bottom: 10px;
+}
+
 .section-title {
   text-align: center;
-  font-size: 32px;
+  font-size: 34px;
+  font-family: var(--font-serif);
+  letter-spacing: 2px;
   margin-bottom: 12px;
   position: relative;
 }
@@ -73,15 +134,69 @@ a:hover {
 .section-title::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 4px;
-  background: var(--gold);
-  margin: 12px auto 0;
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 14px auto 0;
   border-radius: 2px;
 }
 
 .section-subtitle {
   text-align: center;
-  color: var(--text);
-  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 44px;
+}
+
+/* ---------- 图片加载失败时的优雅占位 ---------- */
+.img-box--fallback {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(178, 34, 34, 0.14), rgba(212, 163, 74, 0.22)),
+    var(--light);
+}
+
+.img-failed::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+/* ---------- 滚动入场动画（由 main.js 添加 is-visible） ----------
+   默认可见；仅在 JS 正常运行时（html.js）才先隐藏，避免脚本失效后内容不可见 */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 尊重系统“减少动态效果”设置 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="味溯·中华，舌尖上的文化记忆——中华传统美食文化宣传网站">
+  <meta name="theme-color" content="#B22222">
   <title>味溯·中华 - 首页</title>
   <!-- 引入页面所需样式 -->
   <link rel="stylesheet" href="css/base.css">
@@ -12,6 +13,9 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/to-top.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <!-- 图片来自百度图片 CDN，预热连接可加快首屏加载 -->
+  <link rel="preconnect" href="https://img0.baidu.com" crossorigin>
+  <link rel="preconnect" href="https://img1.baidu.com" crossorigin>
 </head>
 <body>
 
@@ -19,7 +23,7 @@
   <header class="navbar">
     <!-- Logo：左侧标题与图标 -->
     <div class="logo">
-      <span class="logo-icon">🥢</span>
+      <span class="logo-icon">味</span>
       <div class="logo-text">
         <h1>味溯·中华</h1>
         <p>舌尖上的文化记忆</p>
@@ -42,88 +46,160 @@
 
   <main>
     <!-- ======================= 全屏轮播 Banner ======================= -->
-    <section class="banner" id="carousel">
+    <section class="banner" id="carousel" tabindex="0" aria-label="首页轮播图，可使用左右方向键切换">
       <div class="carousel">
-        <!-- 三张轮播图的轨道 -->
+        <!-- 自动播放进度条 -->
+        <div class="carousel-progress" aria-hidden="true"></div>
+
+        <!-- 三张轮播图的轨道：图片取自外部图床，与文案主题一一对应 -->
         <div class="slides">
-          <div class="slide" style="background-image:url('https://picsum.photos/seed/luji/1600/900');">
+          <div class="slide" style="background-image:url('https://img1.baidu.com/it/u=1236337124,4223879178&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800');">
             <div class="slide-caption">
+              <span class="slide-kicker">壹 · 地域风味</span>
               <h2>八大菜系</h2>
               <p>一城一味，领略中华美食的万千风情</p>
+              <a class="slide-cta" href="cuisine.html">细看八大菜系 →</a>
             </div>
           </div>
-          <div class="slide" style="background-image:url('https://picsum.photos/seed/festival/1600/900');">
+          <div class="slide" style="background-image:url('https://img2.baidu.com/it/u=888843892,3176117274&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1422&amp;h=800');">
             <div class="slide-caption">
+              <span class="slide-kicker">贰 · 四时有序</span>
               <h2>节令食俗</h2>
               <p>顺应四时节气，品味时令之味</p>
+              <a class="slide-cta" href="festival.html">寻访节令食俗 →</a>
             </div>
           </div>
-          <div class="slide" style="background-image:url('https://picsum.photos/seed/history/1600/900');">
+          <div class="slide" style="background-image:url('https://gips1.baidu.com/it/u=4169067187,2448326413&amp;fm=3003&amp;app=3003&amp;f=JPEG?w=4409&amp;h=2939');">
             <div class="slide-caption">
+              <span class="slide-kicker">叁 · 一箸千秋</span>
               <h2>美食故事</h2>
-              <p>每一道佳肴背后都有一段动人的文化记忆</p>
+              <p>每一道佳肴背后，都有一段动人的文化记忆</p>
+              <a class="slide-cta" href="story.html">聆听美食故事 →</a>
             </div>
           </div>
         </div>
+
         <!-- 左右切换按钮 -->
         <button class="carousel-btn prev" aria-label="上一张">❮</button>
         <button class="carousel-btn next" aria-label="下一张">❯</button>
-        <!-- 指示点 -->
-        <div class="carousel-dots"></div>
+
+        <!-- 指示点与页码 -->
+        <div class="carousel-dots" role="tablist" aria-label="轮播图指示点"></div>
+        <div class="carousel-counter" aria-hidden="true"><strong>01</strong> / 03</div>
       </div>
     </section>
 
-    <!-- ======================= 视频播放区域 ======================= -->
-    <section class="media-section">
+    <!-- ======================= 影视赏析（视频播放区域） ======================= -->
+    <section class="media-section" id="video">
+      <span class="section-kicker">光影寻味</span>
+      <h2 class="section-title">中华美食影像</h2>
+      <p class="section-subtitle">以镜为箸，看一桌古法中国菜如何从古籍中复活</p>
+
       <div class="media-wrapper">
-        <!-- 视频：使用在线宣传片（中华美食文化主题）， fallback：本地文本提示 -->
-        <video controls preload="metadata" width="100%" style="background:#000;">
-          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-          您的浏览器不支持 video 标签，或请在本地添加 media/food1.mp4 以观看宣传片。
-        </video>
+        <!-- 放映舞台：先展示封面，点击后再加载哔哩哔哩播放器（外部引用） -->
+        <div class="video-stage" id="homeVideo"
+             data-src="https://player.bilibili.com/player.html?bvid=BV1cg411c7TC&amp;page=1&amp;high_quality=1&amp;danmaku=0&amp;autoplay=1">
+          <button class="video-poster" type="button" aria-label="播放中华美食影像"
+                  style="background-image:url('https://i1.hdslb.com/bfs/archive/a13360311c76363bc50a0bcf82cf36b8592a0c61.jpg'),url('https://gips1.baidu.com/it/u=4169067187,2448326413&amp;fm=3003&amp;app=3003&amp;f=JPEG?w=4409&amp;h=2939');">
+            <span class="video-chip tl">哔哩哔哩 · 外部引用</span>
+            <span class="video-chip tr">时长 08:41</span>
+            <span class="play-btn" aria-hidden="true">▶</span>
+            <span class="play-label">点击播放 · 山水画中走出的中国菜</span>
+          </button>
+          <!-- 加载中 / 加载失败的提示条 -->
+          <div class="video-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- 视频信息与来源说明 -->
+        <div class="media-meta">
+          <div>
+            <h3 class="media-title">《山水画中走出的中国菜》</h3>
+            <p class="media-desc">
+              创作团队花了一个夏天，将古籍中记载的咏竹、金齑玉脍、槐叶冷淘一一复原，
+              让一桌如山水画的古风美食回到当下。视频播放器由哔哩哔哩提供，本站仅作文化展示引用。
+            </p>
+            <div class="media-tags">
+              <span class="chip">古法复原</span>
+              <span class="chip">宋宴</span>
+              <span class="chip">中华美食</span>
+            </div>
+          </div>
+          <a class="media-link" href="https://www.bilibili.com/video/BV1cg411c7TC"
+             target="_blank" rel="noopener">在哔哩哔哩观看 ↗</a>
+        </div>
       </div>
     </section>
 
     <!-- ======================= 文化介绍文字 ======================= -->
-    <section class="intro">
+    <section class="intro" id="intro">
+      <span class="section-kicker">文化溯源</span>
       <h2 class="section-title">中华传统美食文化</h2>
+      <p class="intro-quote">“夫礼之初，始诸饮食。”<span>——《礼记·礼运》</span></p>
       <p>
-        中华美食文化源远流长，绵延数千年，承载着中华民族悠久的历史与深厚的情感。 俗话说"民以食为天"，在一餐一饭之间，我们不仅品味着五味调和之妙，更能感受到祖先顺应自然、敬畏生活的智慧。从鲁、川、粤、苏四大菜系的匠心独运，到遍及八方的风味小吃，每一道菜肴都是地域风土与人文脉络的生动写照。无论是冬至的一碗热腾腾的饺子，还是中秋夜里象征团圆的月饼，亦或是端午时节寄托思念的粽子，它们早已超越了果腹的本义，成为连接亲情、传承文化的纽带。今天，让我们循着舌尖上的味觉记忆，走进博大精深的中华饮食文明，在一箸一羹中读懂五千年的家国情怀与人间烟火。
+        中华美食文化源远流长，绵延数千年，承载着中华民族悠久的历史与深厚的情感。俗话说“民以食为天”，
+        在一餐一饭之间，我们不仅品味着五味调和之妙，更能感受到祖先顺应自然、敬畏生活的智慧。
+        从鲁、川、粤、苏四大菜系的匠心独运，到遍及八方的风味小吃，每一道菜肴都是地域风土与人文脉络的生动写照。
+        无论是冬至的一碗热腾腾的饺子，还是中秋夜里象征团圆的月饼，亦或是端午时节寄托思念的粽子，
+        它们早已超越了果腹的本义，成为连接亲情、传承文化的纽带。今天，让我们循着舌尖上的味觉记忆，
+        走进博大精深的中华饮食文明，在一箸一羹中读懂五千年的家国情怀与人间烟火。
       </p>
+
+      <!-- 关键数字：收束正文，形成版面节奏 -->
+      <div class="intro-stats">
+        <div class="stat"><b>8</b><span>大 菜 系</span></div>
+        <div class="stat"><b>24</b><span>番 节 气</span></div>
+        <div class="stat"><b>5000</b><span>年 饮 食 文 明</span></div>
+      </div>
     </section>
 
-    <!-- ======================= 图片展示区域 ======================= -->
-    <section class="gallery">
+    <!-- ======================= 图片展示区域（4:3） ======================= -->
+    <section class="gallery" id="gallery">
+      <span class="section-kicker">人间烟火</span>
       <h2 class="section-title">特色美食掠影</h2>
       <p class="section-subtitle">每一口都是文化的传承</p>
+
       <div class="gallery-grid">
         <!-- 饺子 -->
-        <div class="gallery-card">
+        <div class="gallery-card reveal">
           <div class="img-box">
-            <img src="https://picsum.photos/seed/jiaozi/600/450" alt="饺子">
+            <span class="dish-tag">冬至 · 春节</span>
+            <img src="https://img1.baidu.com/it/u=3385033127,2591956428&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1195&amp;h=800"
+                 data-fallback="https://img1.baidu.com/it/u=1429633741,857914424&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=931&amp;h=653"
+                 data-label="饺子" alt="一盘刚出锅的饺子，配醋碟与蒜末"
+                 width="1195" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="caption">
-            <h3>饺子</h3>
-            <p>冬至与春节的传统美食，寓意"更岁交子"，象征团圆与辞旧迎新。</p>
+            <h3><em>壹</em>饺子</h3>
+            <p>冬至与春节的传统美食，寓意“更岁交子”，象征团圆与辞旧迎新。</p>
           </div>
         </div>
+
         <!-- 月饼 -->
-        <div class="gallery-card">
+        <div class="gallery-card reveal">
           <div class="img-box">
-            <img src="https://picsum.photos/seed/yuebing/600/450" alt="月饼">
+            <span class="dish-tag">中秋 · 团圆</span>
+            <img src="https://img0.baidu.com/it/u=3280395439,2869038555&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=994&amp;h=800"
+                 data-fallback="https://img0.baidu.com/it/u=1440400272,3072551191&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=639&amp;h=500"
+                 data-label="月饼" alt="切开的广式月饼，露出咸蛋黄与莲蓉馅"
+                 width="994" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="caption">
-            <h3>月饼</h3>
+            <h3><em>贰</em>月饼</h3>
             <p>中秋赏月之必备，圆形寓意阖家团圆，寄托人们对美满生活的向往。</p>
           </div>
         </div>
+
         <!-- 粽子 -->
-        <div class="gallery-card">
+        <div class="gallery-card reveal">
           <div class="img-box">
-            <img src="https://picsum.photos/seed/zongzi/600/450" alt="粽子">
+            <span class="dish-tag">端午 · 怀古</span>
+            <img src="https://img0.baidu.com/it/u=4192828244,447382724&amp;fm=253&amp;fmt=auto&amp;app=120&amp;f=JPEG?w=1200&amp;h=800"
+                 data-fallback="https://img1.baidu.com/it/u=1418448984,2627565611&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=667&amp;h=500"
+                 data-label="粽子" alt="箬叶包裹的三角粽子，以棉线捆扎"
+                 width="1200" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="caption">
-            <h3>粽子</h3>
+            <h3><em>叁</em>粽子</h3>
             <p>端午佳节的传统食品，纪念爱国诗人屈原，承载思亲怀古之情。</p>
           </div>
         </div>
@@ -150,7 +226,8 @@
       </div>
     </div>
     <div class="copyright">
-      <p>© 2026 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <p>© <span id="year">2026</span> 味溯·中华 版权所有 · <a href="mailto:contact@weisu-china.cn">联系我们</a></p>
+      <span class="made-in">图片 / 音频 / 视频均为外部站点引用</span>
     </div>
   </footer>
 

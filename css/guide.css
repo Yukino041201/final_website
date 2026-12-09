@@ -1,80 +1,151 @@
 /* ==========================================================
-   攻略页面 guide.css —— 对比表格 + 寻味咨询表单
+   攻略页面 guide.css —— 节令美食对比表格 + 寻味咨询表单
    ========================================================== */
 
 .guide-section {
-  padding: 60px 0;
-  max-width: 1000px;
+  max-width: 1060px;
   margin: 0 auto;
+  padding: 56px 0 90px;
 }
 
 /* ---------- 节令美食对比表格 ---------- */
 .table-wrapper {
   overflow-x: auto;
-  margin: 30px 0 60px;
+  margin: 30px 0 72px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .table-wrapper table {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* 表格标题 */
 .table-wrapper caption {
-  font-size: 22px;
+  caption-side: top;
+  padding: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: 2px;
   color: var(--primary);
-  padding: 18px;
-  font-weight: bold;
+  text-align: left;
 }
 
 .table-wrapper thead th {
-  background: var(--primary);     /* 朱红表头 */
+  background: linear-gradient(180deg, var(--primary), var(--primary-deep));
   color: #fff;
-  font-size: 16px;
-  padding: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 16px 18px;
   text-align: left;
 }
 
 .table-wrapper tbody td {
-  padding: 16px;
+  padding: 14px 18px;
   color: var(--text);
-  border-bottom: 1px solid rgba(212, 163, 74, 0.3);
+  font-size: 15px;
+  border-bottom: 1px solid rgba(212, 163, 74, 0.28);
+  vertical-align: middle;
+}
+
+.table-wrapper tbody tr:last-child td {
+  border-bottom: none;
 }
 
 /* 隔行变色 */
 .table-wrapper tbody tr:nth-child(even) {
-  background: rgba(212, 163, 74, 0.08);
+  background: rgba(212, 163, 74, 0.07);
 }
 
 .table-wrapper tbody tr:hover {
   background: rgba(178, 34, 34, 0.06);
 }
 
+/* 第一列：圆形美食缩略图 + 名称 */
+.dish-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dish-cell img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 2px 8px rgba(43, 35, 32, 0.18);
+}
+
+/* 寓意一列弱化处理，形成信息层次 */
+.table-wrapper tbody td:last-child {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+/* 缩略图加载失败时只显示空心圆，避免文字挤进 44px 的圆形 */
+.dish-cell.img-failed {
+  background: transparent;
+}
+
+.dish-cell.img-failed::after {
+  content: "";
+}
+
 /* ---------- 寻味咨询表单 ---------- */
 .contact-form {
+  position: relative;
   background: #fff;
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(212, 163, 74, 0.3);
+  border-radius: 24px;
+  padding: 44px 44px 40px;
+  box-shadow: var(--shadow-md);
 }
 
 .contact-form h2 {
   text-align: center;
-  margin-bottom: 30px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.contact-form .form-tip {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* 两列布局：姓名 / 手机 / 日期 / 人数，备注整行 */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
 }
 
 .form-group {
-  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
 }
 
 .form-group label {
-  display: block;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--dark);
   margin-bottom: 8px;
+  letter-spacing: 1px;
 }
 
 /* 必填星号 */
@@ -90,13 +161,13 @@
 .form-group textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  border: 1px solid #e2dbd0;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 15px;
   color: var(--dark);
   background: #fcfbf8;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
 }
 
 /* 聚焦状态：金色边框 + 光晕 */
@@ -104,47 +175,88 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 163, 74, 0.2);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(212, 163, 74, 0.18);
+}
+
+/* 占位文字弱化 */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #b4aaa0;
 }
 
 /* 多行文本框 */
 .form-group textarea {
   resize: vertical;
-  min-height: 90px;   /* 约 3 行 */
+  min-height: 96px;   /* 约 3 行 */
+  line-height: 1.7;
 }
 
 /* 表单操作按钮 */
 .form-actions {
+  grid-column: 1 / -1;
   text-align: center;
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+.form-actions button {
+  background: linear-gradient(180deg, var(--primary), var(--primary-deep));
+  color: #fff;
+  border: none;
+  padding: 14px 56px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(178, 34, 34, 0.28);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.form-actions button:hover {
+  background: linear-gradient(180deg, var(--gold), #c08f36);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(212, 163, 74, 0.35);
+}
+
+.form-actions button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+  transform: none;
 }
 
 /* 表单错误提示 */
 .error-message {
   color: var(--primary);
   font-size: 12px;
-  margin-top: 4px;
-  display: block;
+  margin-top: 6px;
 }
 
 /* 输入框出现错误时的边框颜色（由 JS 添加的类） */
 .form-group.input-error input,
 .form-group.input-error textarea {
   border-color: var(--primary);
+  background: rgba(178, 34, 34, 0.04);
 }
 
-.form-actions button {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 14px 50px;
-  font-size: 16px;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
+/* 提交成功反馈 */
+.form-feedback {
+  display: none;
+  margin-top: 20px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #1f6b3a;
+  background: rgba(46, 139, 87, 0.08);
+  border: 1px solid rgba(46, 139, 87, 0.28);
+  border-radius: 12px;
+  text-align: center;
 }
 
-.form-actions button:hover {
-  background: var(--gold);
-  transform: translateY(-2px);
+.form-feedback.is-visible {
+  display: block;
+  animation: fadeSlide 0.4s var(--ease);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

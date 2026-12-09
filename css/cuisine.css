@@ -1,10 +1,11 @@
 /* ==========================================================
    菜系页面 cuisine.css —— 八大菜系卡片网格布局
-   四等宽 Grid + 特殊排列（鲁菜占三份等）
+   四等宽 Grid + 特殊排列（鲁菜占三份、川菜跨两行等）
+   图片为各菜系代表菜实拍图，外部引用
    ========================================================== */
 
 .cuisine-section {
-  padding: 60px 0;
+  padding: 56px 0 90px;
 }
 
 /* 卡片网格：四等宽，行高 280px，间距 18px */
@@ -18,15 +19,34 @@
 /* 卡片基础样式 */
 .cuisine-card {
   position: relative;
+  display: block;
   border-radius: 20px;
   overflow: hidden;
-  display: block;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease;
+  isolation: isolate;
+  background: #e9e2d5;
+  box-shadow: 0 6px 20px rgba(43, 35, 32, 0.12);
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
 .cuisine-card:hover {
-  box-shadow: 0 10px 28px rgba(178, 34, 34, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(178, 34, 34, 0.26);
+}
+
+/* 常驻渐变遮罩：保证菜名始终可读 */
+.cuisine-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(16, 11, 10, 0.82) 0%,
+    rgba(16, 11, 10, 0.45) 30%,
+    rgba(16, 11, 10, 0.06) 62%,
+    transparent 82%
+  );
 }
 
 /* 卡片图片：100% 填充，裁剪覆盖 */
@@ -34,9 +54,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
-  transition: transform 0.5s ease;   /* 悬停放大动画 */
   display: block;
+  border-radius: 20px;
+  transition: transform 0.8s var(--ease), filter 0.6s var(--ease);
+  filter: saturate(1.05) contrast(1.02);
 }
 
 /* 悬停时图片放大 */
@@ -49,39 +70,63 @@
   position: absolute;
   left: 0;
   bottom: 0;
+  z-index: 2;
   width: 100%;
-  padding: 30px 16px 16px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  padding: 28px 18px 18px;
   color: #fff;
-  transform: translateY(100%);      /* 初始下移隐藏 */
-  transition: transform 0.4s ease;
+  transform: translateY(32%);        /* 初始下移，标题常显、描述隐藏 */
+  transition: transform 0.45s var(--ease);
 }
 
-.cuisine-card:hover .card-info {
-  transform: translateY(0);         /* 悬停上浮 */
+.cuisine-card:hover .card-info,
+.cuisine-card:focus-visible .card-info {
+  transform: translateY(0);          /* 悬停上浮，露出完整描述 */
 }
 
 .card-info h3 {
   color: #fff;
+  font-family: var(--font-serif);
   font-size: 22px;
-  margin-bottom: 6px;
+  letter-spacing: 3px;
+  margin-bottom: 2px;
 }
 
-/* 菜系标签（咸鲜/麻辣/清鲜等） */
+/* 代表菜名：让图片与文案一一对应 */
+.card-info .dish {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold-soft);
+}
+
+/* 菜系标签（咸鲜 / 麻辣 / 清鲜等） */
 .card-info .tag {
   display: inline-block;
   background: var(--gold);
-  color: var(--dark);
+  color: #2b2320;
   font-size: 12px;
+  letter-spacing: 1px;
   padding: 2px 10px;
-  border-radius: 20px;
-  margin-bottom: 8px;
+  border-radius: 999px;
+  margin: 10px 0 6px;
 }
 
 .card-info p {
-  color: #eee;
-  font-size: 14px;
-  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* 悬停时卡片描一层金边，呼应主题 */
+.cuisine-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(212, 163, 74, 0.6), 0 16px 36px rgba(178, 34, 34, 0.26);
+}
+
+/* 触摸设备没有 hover，直接常显文字 */
+@media (hover: none) {
+  .card-info {
+    transform: none;
+  }
 }
 
 /* ---- 特殊布局定位 ----
